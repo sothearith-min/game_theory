@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="game_theory_files/libs/clipboard/clipboard.min.js"></script>
+<script src="game_theory_files/libs/quarto-html/tabby.min.js"></script>
+<script src="game_theory_files/libs/quarto-html/popper.min.js"></script>
+<script src="game_theory_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="game_theory_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="game_theory_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="game_theory_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.32">
+
+  <title>game_theory</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="game_theory_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="game_theory_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="game_theory_files/libs/revealjs/dist/theme/quarto-cdeb969d8015c775955eccd7ed0c57dc.css">
+  <link href="game_theory_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="game_theory_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="game_theory_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="game_theory_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="game_theory_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="game_theory_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="game_theory_files/libs/quarto-diagram/mermaid.min.js"></script>
+  <script src="game_theory_files/libs/quarto-diagram/mermaid-init.js"></script>
+  <link href="game_theory_files/libs/quarto-diagram/mermaid.css" rel="stylesheet">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+
+<section class="slide level2">
+
+<div style="text-align:center; margin-top: 60px; line-height: 1.4;">
+<h1 style="font-size: 3.1em; font-weight: 700; color: #2980b9; margin-bottom: 10px;">
+Game Theory
+</h1>
+<h2 style="font-size: 1.6em; font-weight: 500; color: #555;">
+Mixed Strategies
+</h2>
+<div style="border-bottom: 4px solid #3498db; width: 45%; margin: 18px auto;">
+
+</div>
+<h3 style="margin-top: 25px; font-weight: 500;">
+MIN Sothearith
+</h3>
+<h4 style="font-weight: 400; color: #666;">
+Institute of Technology of Cambodia
+</h4>
+</div>
+</section>
+<section>
+<section id="introduction-to-mixed-strategies" class="title-slide slide level1 center">
+<h1>Introduction to Mixed Strategies</h1>
+
+</section>
+<section id="when-pure-strategies-arent-enough" class="slide level2">
+<h2>When Pure Strategies Aren’t Enough</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Recall: Matching Pennies</strong></p>
+<pre><code>              Player 2
+              Heads    Tails
+Player 1    
+Heads        (1,-1)   (-1,1)
+Tails        (-1,1)   (1,-1)</code></pre>
+<p><strong>Problem:</strong></p>
+<ul>
+<li>No pure strategy Nash equilibrium exists!</li>
+<li>Any predictable pattern can be exploited</li>
+<li>Players want to be unpredictable</li>
+</ul>
+<p><strong>Question:</strong> What should players do?</p>
+</div><div class="column" style="width:50%;">
+<p><strong>Real-World Examples:</strong></p>
+<p>🎾 <strong>Tennis:</strong> Server choosing direction</p>
+<p>⚽ <strong>Soccer:</strong> Penalty kick placement</p>
+<p>🎲 <strong>Poker:</strong> Bluffing vs.&nbsp;folding</p>
+<p>🏈 <strong>Football:</strong> Run vs.&nbsp;pass plays</p>
+<p>🎮 <strong>Rock-Paper-Scissors:</strong> Ultimate mixed strategy game</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Key Insight</strong></p>
+</div>
+<div class="callout-content">
+<p>When being predictable hurts you, <strong>randomize</strong> your strategy!</p>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="what-is-a-mixed-strategy" class="slide level2">
+<h2>What is a Mixed Strategy?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="intuitive-definition">Intuitive Definition</h3>
+<p>A <strong>mixed strategy</strong> is when a player randomizes between two or more pure strategies according to specific probabilities.</p>
+<p><strong>Example:</strong></p>
+<p>Instead of always playing Heads, you:</p>
+<ul>
+<li>Play Heads 50% of the time</li>
+<li>Play Tails 50% of the time</li>
+</ul>
+<p><strong>Key Idea:</strong></p>
+<p>You make yourself <strong>unpredictable</strong> to your opponent!</p>
+</div><div class="column" style="width:50%;">
+<h3 id="formal-definition">Formal Definition</h3>
+<p>A mixed strategy is a <strong>probability distribution</strong> over pure strategies.</p>
+<p><strong>Notation:</strong></p>
+<p>Let <span class="math inline">\(\sigma = (p, 1-p)\)</span> where:</p>
+<ul>
+<li><span class="math inline">\(p\)</span> = probability of playing first pure strategy</li>
+<li><span class="math inline">\(1-p\)</span> = probability of playing second pure strategy</li>
+<li><span class="math inline">\(0 \leq p \leq 1\)</span></li>
+</ul>
+<p><strong>Special Cases:</strong></p>
+<ul>
+<li><span class="math inline">\(p = 1\)</span>: Pure strategy (first action)</li>
+<li><span class="math inline">\(p = 0\)</span>: Pure strategy (second action)<br>
+</li>
+<li><span class="math inline">\(0 &lt; p &lt; 1\)</span>: Proper mixed strategy</li>
+</ul>
+</div></div>
+</section>
+<section id="pure-vs.-mixed-strategies" class="slide level2">
+<h2>Pure vs.&nbsp;Mixed Strategies</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="pure-strategy">Pure Strategy</h3>
+<p><strong>Definition:</strong> Always choose the same action</p>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>Deterministic choice</li>
+<li>100% probability on one action</li>
+<li>Predictable behavior</li>
+<li>No randomization</li>
+</ul>
+<p><strong>Example:</strong></p>
+<p>“I always choose Heads”</p>
+<p><span class="math inline">\(\sigma = (1, 0)\)</span></p>
+<p><strong>Notation:</strong></p>
+<ul>
+<li><span class="math inline">\(p = 1\)</span> for Heads</li>
+<li><span class="math inline">\(p = 0\)</span> for Tails</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="mixed-strategy">Mixed Strategy</h3>
+<p><strong>Definition:</strong> Randomize between actions with specific probabilities</p>
+<p><strong>Characteristics:</strong></p>
+<ul>
+<li>Probabilistic choice</li>
+<li>Probabilities sum to 1</li>
+<li>Unpredictable behavior</li>
+<li>Strategic randomization</li>
+</ul>
+<p><strong>Example:</strong></p>
+<p>“I choose Heads 70% of the time, Tails 30%”</p>
+<p><span class="math inline">\(\sigma = (0.7, 0.3)\)</span></p>
+<p><strong>Why Mix?</strong></p>
+<p>Being unpredictable prevents exploitation!</p>
+</div></div>
+</section>
+<section id="visualizing-mixed-strategies" class="slide level2">
+<h2>Visualizing Mixed Strategies</h2>
+<h3 id="probability-space">Probability Space</h3>
+<div class="cell" data-reveal="true" data-fig-width="10" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {'theme':'base', 'themeVariables': {'background':'#ffffff','mainBkg':'#ffffff'}}}%%
+graph LR
+    A[p = 0&lt;br/&gt;Always Tails&lt;br/&gt;Pure Strategy] --&gt; B[p = 0.25&lt;br/&gt;25% Heads&lt;br/&gt;75% Tails&lt;br/&gt;Mixed]
+    B --&gt; C[p = 0.5&lt;br/&gt;50-50&lt;br/&gt;Mixed]
+    C --&gt; D[p = 0.75&lt;br/&gt;75% Heads&lt;br/&gt;25% Tails&lt;br/&gt;Mixed]
+    D --&gt; E[p = 1&lt;br/&gt;Always Heads&lt;br/&gt;Pure Strategy]
+    
+    style A fill:#ffcdd2,stroke:#c62828,stroke-width:3px
+    style B fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style C fill:#c8e6c9,stroke:#388e3c,stroke-width:3px
+    style D fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style E fill:#bbdefb,stroke:#1976d2,stroke-width:3px
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p><strong>Interpretation:</strong></p>
+<ul>
+<li><strong>Endpoints (p=0, p=1):</strong> Pure strategies</li>
+<li><strong>Interior (0&lt;p&lt;1):</strong> Mixed strategies</li>
+<li><strong>Any point is a valid strategy!</strong></li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="expected-utility-and-best-responses" class="title-slide slide level1 center">
+<h1>Expected Utility and Best Responses</h1>
+
+</section>
+<section id="expected-utility-concept" class="slide level2">
+<h2>Expected Utility Concept</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="what-is-expected-utility">What is Expected Utility?</h3>
+<p><strong>Definition:</strong></p>
+<p>The <strong>average payoff</strong> you expect to receive when playing a mixed strategy, given your beliefs about what your opponent will do.</p>
+<p><strong>Formula (Simple Case):</strong></p>
+<p><span class="math display">\[EU = p \cdot u(\text{Action 1}) + (1-p) \cdot u(\text{Action 2})\]</span></p>
+<p><strong>Key Idea:</strong></p>
+<p>Weighted average of payoffs, where weights are probabilities</p>
+</div><div class="column" style="width:50%;">
+<h3 id="simple-example">Simple Example</h3>
+<p><strong>Game:</strong> Flip a coin</p>
+<ul>
+<li>Heads: Win $10</li>
+<li>Tails: Win $0</li>
+</ul>
+<p><strong>If coin is fair (p=0.5):</strong></p>
+<p><span class="math display">\[EU = 0.5 \times 10 + 0.5 \times 0 = 5\]</span></p>
+<p><strong>Expected value: $5</strong></p>
+<p><strong>If coin is biased (p=0.7 for Heads):</strong></p>
+<p><span class="math display">\[EU = 0.7 \times 10 + 0.3 \times 0 = 7\]</span></p>
+<p><strong>Expected value: $7</strong></p>
+</div></div>
+</section>
+<section id="calculating-expected-utility-against-mixed-strategies" class="slide level2">
+<h2>Calculating Expected Utility Against Mixed Strategies</h2>
+<h3 id="setup">Setup</h3>
+<p><strong>Player 1’s payoff matrix:</strong></p>
+<pre><code>              Player 2
+              L        R
+Player 1    
+U           a        b
+D           c        d</code></pre>
+<p><strong>Player 2 plays mixed strategy:</strong> <span class="math inline">\(q\)</span> = probability of L, <span class="math inline">\((1-q)\)</span> = probability of R</p>
+<h3 id="expected-utility-formulas">Expected Utility Formulas</h3>
+<p><strong>If Player 1 plays U:</strong></p>
+<p><span class="math display">\[EU_1(U, \sigma_2) = q \cdot a + (1-q) \cdot b\]</span></p>
+<p><strong>If Player 1 plays D:</strong></p>
+<p><span class="math display">\[EU_1(D, \sigma_2) = q \cdot c + (1-q) \cdot d\]</span></p>
+<p><strong>If Player 1 plays mixed strategy</strong> <span class="math inline">\((p, 1-p)\)</span>:</p>
+<p><span class="math display">\[EU_1(\sigma_1, \sigma_2) = p \cdot [q \cdot a + (1-q) \cdot b] + (1-p) \cdot [q \cdot c + (1-q) \cdot d]\]</span></p>
+</section>
+<section id="example-computing-expected-utility" class="slide level2">
+<h2>Example: Computing Expected Utility</h2>
+<h3 id="the-game">The Game</h3>
+<pre><code>              Player 2
+              L      R
+Player 1    
+U           4      0
+D           0      4</code></pre>
+<p><strong>Player 2’s mixed strategy:</strong> <span class="math inline">\(q = 0.6\)</span> (plays L with 60% probability)</p>
+<h3 id="player-1s-expected-utilities">Player 1’s Expected Utilities</h3>
+<p><strong>If Player 1 plays U:</strong></p>
+<p><span class="math display">\[EU_1(U) = 0.6 \times 4 + 0.4 \times 0 = 2.4\]</span></p>
+<p><strong>If Player 1 plays D:</strong></p>
+<p><span class="math display">\[EU_1(D) = 0.6 \times 0 + 0.4 \times 4 = 1.6\]</span></p>
+<p><strong>Conclusion:</strong> Player 1 should play <strong>U</strong> (since 2.4 &gt; 1.6)</p>
+</section>
+<section id="best-response-to-mixed-strategies" class="slide level2">
+<h2>Best Response to Mixed Strategies</h2>
+<h3 id="definition">Definition</h3>
+<p>A <strong>best response</strong> to opponent’s mixed strategy is the strategy (pure or mixed) that gives you the <strong>highest expected utility</strong>.</p>
+<h3 id="finding-best-responses-three-cases">Finding Best Responses: Three Cases</h3>
+<div class="panel-tabset">
+<ul id="tabset-1" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-1-1">Case 1: One Pure Strategy Better</a></li><li><a href="#tabset-1-2">Case 2: Other Pure Strategy Better</a></li><li><a href="#tabset-1-3">Case 3: Indifferent</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1">
+<p>If <span class="math inline">\(EU(U) &gt; EU(D)\)</span>:</p>
+<p><strong>Best response = Play U with probability 1</strong></p>
+<p><strong>Example:</strong> If <span class="math inline">\(EU(U) = 5\)</span> and <span class="math inline">\(EU(D) = 3\)</span>, play U</p>
+</div>
+<div id="tabset-1-2">
+<p>If <span class="math inline">\(EU(D) &gt; EU(U)\)</span>:</p>
+<p><strong>Best response = Play D with probability 1</strong></p>
+<p><strong>Example:</strong> If <span class="math inline">\(EU(U) = 2\)</span> and <span class="math inline">\(EU(D) = 6\)</span>, play D</p>
+</div>
+<div id="tabset-1-3">
+<p>If <span class="math inline">\(EU(U) = EU(D)\)</span>:</p>
+<p><strong>Best response = ANY mixed strategy, including 50-50</strong></p>
+<p><strong>Example:</strong> If <span class="math inline">\(EU(U) = 4\)</span> and <span class="math inline">\(EU(D) = 4\)</span>, mix any way you want!</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="mixed-strategy-nash-equilibrium" class="title-slide slide level1 center">
+<h1>Mixed Strategy Nash Equilibrium</h1>
+
+</section>
+<section id="what-is-a-mixed-strategy-nash-equilibrium" class="slide level2 scrollable">
+<h2>What is a Mixed Strategy Nash Equilibrium?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="intuitive-definition-1">Intuitive Definition</h3>
+<p>A <strong>Mixed Strategy Nash Equilibrium (MSNE)</strong> is a situation where:</p>
+<ol type="1">
+<li>Each player randomizes with specific probabilities</li>
+<li>Given opponent’s randomization, each player is <strong>indifferent</strong> between their pure strategies</li>
+<li>No player wants to change their mixing probabilities</li>
+</ol>
+<p><strong>Key Property:</strong></p>
+<p>Each pure strategy in the mix must give the <strong>same expected utility</strong>!</p>
+</div><div class="column" style="width:50%;">
+<h3 id="formal-definition-1">Formal Definition</h3>
+<p>A mixed strategy profile <span class="math inline">\((\sigma_1^*, \sigma_2^*)\)</span> is a Nash Equilibrium if:</p>
+<p><span class="math display">\[EU_i(\sigma_i^*, \sigma_{-i}^*) \geq EU_i(\sigma_i, \sigma_{-i}^*)\]</span></p>
+<p>for all players <span class="math inline">\(i\)</span> and all alternative strategies <span class="math inline">\(\sigma_i\)</span>.</p>
+<p><strong>In words:</strong></p>
+<p>No player can increase their expected utility by unilaterally changing their mixing probabilities.</p>
+</div></div>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Nash’s Theorem (1950)</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>Every finite game has at least one Nash equilibrium (possibly in mixed strategies)!</strong></p>
+</div>
+</div>
+</div>
+</section>
+<section id="the-indifference-principle" class="slide level2">
+<h2>The Indifference Principle</h2>
+<h3 id="core-insight">Core Insight</h3>
+<p><strong>To make your opponent willing to randomize, you must make them indifferent between their pure strategies.</strong></p>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Why is this true?</strong></p>
+<p>If Player 2 has:</p>
+<ul>
+<li><span class="math inline">\(EU(L) = 5\)</span></li>
+<li><span class="math inline">\(EU(R) = 3\)</span></li>
+</ul>
+<p>Then Player 2 would <strong>always play L</strong> (not mix!)</p>
+<p><strong>For Player 2 to mix</strong>, we need:</p>
+<p><span class="math display">\[EU_2(L) = EU_2(R)\]</span></p>
+<p>Then Player 2 doesn’t care which to play → willing to randomize!</p>
+</div><div class="column" style="width:50%;">
+<p><strong>Your Mixing Probabilities:</strong></p>
+<p><strong>Your</strong> mixing probabilities are chosen to make <strong>your opponent</strong> indifferent!</p>
+<p><strong>Opponent’s Mixing Probabilities:</strong></p>
+<p><strong>Opponent’s</strong> mixing probabilities are chosen to make <strong>you</strong> indifferent!</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Key Insight</strong></p>
+</div>
+<div class="callout-content">
+<p>Mixed strategies are about making your <strong>opponent</strong> indifferent, not yourself!</p>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="finding-mixed-strategy-nash-equilibrium-the-method" class="slide level2">
+<h2>Finding Mixed Strategy Nash Equilibrium: The Method</h2>
+<h3 id="step-by-step-process">Step-by-Step Process</h3>
+<p><strong>Step 1:</strong> Check for pure strategy Nash equilibria first</p>
+<ul>
+<li>If pure equilibrium exists, you may not need mixed!</li>
+<li>Use underline method from previous lecture</li>
+</ul>
+<p><strong>Step 2:</strong> Set up indifference equations</p>
+<ul>
+<li>Find probabilities that make opponent indifferent</li>
+</ul>
+<p><strong>Step 3:</strong> Solve for Player 1’s mixing probability (p)</p>
+<ul>
+<li>Make Player 2 indifferent between their strategies</li>
+</ul>
+<p><strong>Step 4:</strong> Solve for Player 2’s mixing probability (q)</p>
+<ul>
+<li>Make Player 1 indifferent between their strategies</li>
+</ul>
+<p><strong>Step 5:</strong> Verify the solution</p>
+<ul>
+<li>Check that probabilities are between 0 and 1</li>
+<li>Verify no player wants to deviate</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="example-1-matching-pennies" class="title-slide slide level1 center">
+<h1>Example 1: Matching Pennies</h1>
+
+</section>
+<section id="the-game-setup" class="slide level2">
+<h2>The Game Setup</h2>
+<pre><code>              Player 2
+              Heads    Tails
+Player 1    
+Heads        (1,-1)   (-1,1)
+Tails        (-1,1)   (1,-1)</code></pre>
+<p><strong>Story:</strong> Player 1 wins if pennies match, Player 2 wins if they differ</p>
+<p><strong>Step 1: Check for pure Nash equilibrium</strong></p>
+<p>From previous lecture, we know: <strong>NO pure strategy equilibrium exists!</strong></p>
+<p>So we need to find the <strong>mixed strategy equilibrium</strong>.</p>
+</section>
+<section id="finding-player-1s-mixing-probability" class="slide level2">
+<h2>Finding Player 1’s Mixing Probability</h2>
+<h3 id="step-2-make-player-2-indifferent">Step 2: Make Player 2 Indifferent</h3>
+<p><strong>Let <span class="math inline">\(p\)</span> = probability that Player 1 plays Heads</strong></p>
+<p><strong>Player 2’s expected utilities:</strong></p>
+<p>If Player 2 plays <strong>Heads:</strong></p>
+<p><span class="math display">\[EU_2(H) = p \times (-1) + (1-p) \times 1 = -p + 1 - p = 1 - 2p\]</span></p>
+<p>If Player 2 plays <strong>Tails:</strong></p>
+<p><span class="math display">\[EU_2(T) = p \times 1 + (1-p) \times (-1) = p - 1 + p = 2p - 1\]</span></p>
+<h3 id="step-3-set-them-equal-indifference-condition">Step 3: Set them equal (indifference condition)</h3>
+<p><span class="math display">\[EU_2(H) = EU_2(T)\]</span></p>
+<p><span class="math display">\[1 - 2p = 2p - 1\]</span></p>
+<p><span class="math display">\[2 = 4p\]</span></p>
+<p><span class="math display">\[p^* = 0.5\]</span></p>
+<p><strong>Player 1 should play Heads with probability 0.5!</strong></p>
+</section>
+<section id="finding-player-2s-mixing-probability" class="slide level2">
+<h2>Finding Player 2’s Mixing Probability</h2>
+<h3 id="make-player-1-indifferent">Make Player 1 Indifferent</h3>
+<p><strong>Let <span class="math inline">\(q\)</span> = probability that Player 2 plays Heads</strong></p>
+<p><strong>Player 1’s expected utilities:</strong></p>
+<p>If Player 1 plays <strong>Heads:</strong></p>
+<p><span class="math display">\[EU_1(H) = q \times 1 + (1-q) \times (-1) = q - 1 + q = 2q - 1\]</span></p>
+<p>If Player 1 plays <strong>Tails:</strong></p>
+<p><span class="math display">\[EU_1(T) = q \times (-1) + (1-q) \times 1 = -q + 1 - q = 1 - 2q\]</span></p>
+<h3 id="set-them-equal">Set them equal</h3>
+<p><span class="math display">\[EU_1(H) = EU_1(T)\]</span></p>
+<p><span class="math display">\[2q - 1 = 1 - 2q\]</span></p>
+<p><span class="math display">\[4q = 2\]</span></p>
+<p><span class="math display">\[q^* = 0.5\]</span></p>
+<p><strong>Player 2 should play Heads with probability 0.5!</strong></p>
+</section>
+<section id="matching-pennies-solution" class="slide level2">
+<h2>Matching Pennies: Solution</h2>
+<h3 id="mixed-strategy-nash-equilibrium-1">Mixed Strategy Nash Equilibrium</h3>
+<p><strong>Equilibrium strategies:</strong></p>
+<ul>
+<li><strong>Player 1:</strong> Play Heads with <span class="math inline">\(p^* = 0.5\)</span> (50-50 randomization)</li>
+<li><strong>Player 2:</strong> Play Heads with <span class="math inline">\(q^* = 0.5\)</span> (50-50 randomization)</li>
+</ul>
+<p><strong>Expected payoffs at equilibrium:</strong></p>
+<p>For Player 1: <span class="math display">\[EU_1^* = 0.5 \times (2 \times 0.5 - 1) + 0.5 \times (1 - 2 \times 0.5) = 0.5 \times 0 + 0.5 \times 0 = 0\]</span></p>
+<p>For Player 2: <span class="math display">\[EU_2^* = 0.5 \times (1 - 2 \times 0.5) + 0.5 \times (2 \times 0.5 - 1) = 0.5 \times 0 + 0.5 \times 0 = 0\]</span></p>
+<h3 id="interpretation">Interpretation</h3>
+<ul>
+<li>Both players get expected payoff of <strong>zero</strong></li>
+<li>This is fair because the game is symmetric</li>
+<li>Any deviation from 50-50 would be exploited by opponent!</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="example-2-battle-of-the-sexes" class="title-slide slide level1 center">
+<h1>Example 2: Battle of the Sexes</h1>
+
+</section>
+<section id="the-game-1" class="slide level2">
+<h2>The Game</h2>
+<pre><code>              Wife
+              Opera  Football
+Husband    
+Opera        (2,1)  (0,0)
+Football     (0,0)  (1,2)</code></pre>
+<p><strong>Story:</strong></p>
+<ul>
+<li>Husband prefers Football, Wife prefers Opera</li>
+<li>Both prefer being together over being apart</li>
+<li>Coordination problem!</li>
+</ul>
+<p><strong>Step 1: Pure Strategy Equilibria</strong></p>
+<p>From underline method:</p>
+<ul>
+<li><strong>(Opera, Opera) = (2,1)</strong> ✓ Pure Nash Equilibrium</li>
+<li><strong>(Football, Football) = (1,2)</strong> ✓ Pure Nash Equilibrium</li>
+</ul>
+<p><strong>But there’s also a mixed strategy equilibrium!</strong></p>
+</section>
+<section id="battle-of-sexes-finding-husbands-probability" class="slide level2">
+<h2>Battle of Sexes: Finding Husband’s Probability</h2>
+<h3 id="make-wife-indifferent">Make Wife Indifferent</h3>
+<p><strong>Let <span class="math inline">\(p\)</span> = probability Husband plays Opera</strong></p>
+<p><strong>Wife’s expected utilities:</strong></p>
+<p>If Wife plays <strong>Opera:</strong></p>
+<p><span class="math display">\[EU_W(O) = p \times 1 + (1-p) \times 0 = p\]</span></p>
+<p>If Wife plays <strong>Football:</strong></p>
+<p><span class="math display">\[EU_W(F) = p \times 0 + (1-p) \times 2 = 2(1-p) = 2 - 2p\]</span></p>
+<h3 id="indifference-condition">Indifference condition</h3>
+<p><span class="math display">\[EU_W(O) = EU_W(F)\]</span></p>
+<p><span class="math display">\[p = 2 - 2p\]</span></p>
+<p><span class="math display">\[3p = 2\]</span></p>
+<p><span class="math display">\[p^* = \frac{2}{3}\]</span></p>
+<p><strong>Husband plays Opera with probability 2/3</strong></p>
+</section>
+<section id="battle-of-sexes-finding-wifes-probability" class="slide level2">
+<h2>Battle of Sexes: Finding Wife’s Probability</h2>
+<h3 id="make-husband-indifferent">Make Husband Indifferent</h3>
+<p><strong>Let <span class="math inline">\(q\)</span> = probability Wife plays Opera</strong></p>
+<p><strong>Husband’s expected utilities:</strong></p>
+<p>If Husband plays <strong>Opera:</strong></p>
+<p><span class="math display">\[EU_H(O) = q \times 2 + (1-q) \times 0 = 2q\]</span></p>
+<p>If Husband plays <strong>Football:</strong></p>
+<p><span class="math display">\[EU_H(F) = q \times 0 + (1-q) \times 1 = 1 - q\]</span></p>
+<h3 id="indifference-condition-1">Indifference condition</h3>
+<p><span class="math display">\[EU_H(O) = EU_H(F)\]</span></p>
+<p><span class="math display">\[2q = 1 - q\]</span></p>
+<p><span class="math display">\[3q = 1\]</span></p>
+<p><span class="math display">\[q^* = \frac{1}{3}\]</span></p>
+<p><strong>Wife plays Opera with probability 1/3</strong></p>
+</section>
+<section id="battle-of-sexes-complete-solution" class="slide level2 scrollable">
+<h2>Battle of Sexes: Complete Solution</h2>
+<h3 id="all-nash-equilibria">All Nash Equilibria</h3>
+<p><strong>Pure Strategy Equilibria:</strong></p>
+<ol type="1">
+<li><strong>(Opera, Opera)</strong> → Payoffs: (2, 1)</li>
+<li><strong>(Football, Football)</strong> → Payoffs: (1, 2)</li>
+</ol>
+<p><strong>Mixed Strategy Equilibrium:</strong></p>
+<ol start="3" type="1">
+<li><p><strong>Husband:</strong> <span class="math inline">\((p^* = \frac{2}{3}, \frac{1}{3})\)</span> [Opera with prob 2/3]</p>
+<p><strong>Wife:</strong> <span class="math inline">\((q^* = \frac{1}{3}, \frac{2}{3})\)</span> [Opera with prob 1/3]</p></li>
+</ol>
+<p><strong>Expected payoffs in mixed equilibrium:</strong></p>
+<p>For Husband: <span class="math display">\[EU_H^* = 2 \times \frac{1}{3} = \frac{2}{3}\]</span></p>
+<p>For Wife: <span class="math display">\[EU_W^* = 1 \times \frac{1}{3} = \frac{1}{3} + 2 \times \frac{2}{3} \times \frac{1}{3} = \frac{2}{3}\]</span></p>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Notice</strong></p>
+</div>
+<div class="callout-content">
+<p>Mixed strategy gives <strong>lower</strong> payoffs than pure equilibria! Both would prefer coordination.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="example-3-asymmetric-game" class="title-slide slide level1 center">
+<h1>Example 3: Asymmetric Game</h1>
+
+</section>
+<section id="the-game-2" class="slide level2">
+<h2>The Game</h2>
+<pre><code>              Player 2
+              L      R
+Player 1    
+U           (4,0)  (0,4)
+D           (0,3)  (3,0)</code></pre>
+<p><strong>Step 1: Check for pure equilibria</strong></p>
+<p><strong>Underline method:</strong></p>
+<pre><code>              Player 2
+              L      R
+Player 1    
+U          (4̲,0)  (0,4̲)
+D          (0,3̲)  (3̲,0)</code></pre>
+<p><strong>No pure strategy Nash equilibrium!</strong> (No cell with both underlined)</p>
+<p><strong>Need to find mixed equilibrium.</strong></p>
+</section>
+<section id="asymmetric-game-player-1s-probability" class="slide level2">
+<h2>Asymmetric Game: Player 1’s Probability</h2>
+<h3 id="make-player-2-indifferent">Make Player 2 Indifferent</h3>
+<p><strong>Let <span class="math inline">\(p\)</span> = probability Player 1 plays U</strong></p>
+<p><strong>Player 2’s expected utilities:</strong></p>
+<p>If Player 2 plays <strong>L:</strong></p>
+<p><span class="math display">\[EU_2(L) = p \times 0 + (1-p) \times 3 = 3(1-p) = 3 - 3p\]</span></p>
+<p>If Player 2 plays <strong>R:</strong></p>
+<p><span class="math display">\[EU_2(R) = p \times 4 + (1-p) \times 0 = 4p\]</span></p>
+<h3 id="indifference-condition-2">Indifference condition</h3>
+<p><span class="math display">\[EU_2(L) = EU_2(R)\]</span></p>
+<p><span class="math display">\[3 - 3p = 4p\]</span></p>
+<p><span class="math display">\[3 = 7p\]</span></p>
+<p><span class="math display">\[p^* = \frac{3}{7}\]</span></p>
+<p><strong>Player 1 plays U with probability 3/7</strong></p>
+</section>
+<section id="asymmetric-game-player-2s-probability" class="slide level2">
+<h2>Asymmetric Game: Player 2’s Probability</h2>
+<h3 id="make-player-1-indifferent-1">Make Player 1 Indifferent</h3>
+<p><strong>Let <span class="math inline">\(q\)</span> = probability Player 2 plays L</strong></p>
+<p><strong>Player 1’s expected utilities:</strong></p>
+<p>If Player 1 plays <strong>U:</strong></p>
+<p><span class="math display">\[EU_1(U) = q \times 4 + (1-q) \times 0 = 4q\]</span></p>
+<p>If Player 1 plays <strong>D:</strong></p>
+<p><span class="math display">\[EU_1(D) = q \times 0 + (1-q) \times 3 = 3(1-q) = 3 - 3q\]</span></p>
+<h3 id="indifference-condition-3">Indifference condition</h3>
+<p><span class="math display">\[EU_1(U) = EU_1(D)\]</span></p>
+<p><span class="math display">\[4q = 3 - 3q\]</span></p>
+<p><span class="math display">\[7q = 3\]</span></p>
+<p><span class="math display">\[q^* = \frac{3}{7}\]</span></p>
+<p><strong>Player 2 plays L with probability 3/7</strong></p>
+</section>
+<section id="asymmetric-game-solution" class="slide level2">
+<h2>Asymmetric Game: Solution</h2>
+<h3 id="mixed-strategy-nash-equilibrium-2">Mixed Strategy Nash Equilibrium</h3>
+<p><strong>Equilibrium strategies:</strong></p>
+<ul>
+<li><p><strong>Player 1:</strong> Play U with <span class="math inline">\(p^* = \frac{3}{7}\)</span>, D with <span class="math inline">\(\frac{4}{7}\)</span></p></li>
+<li><p><strong>Player 2:</strong> Play L with <span class="math inline">\(q^* = \frac{3}{7}\)</span>, R with <span class="math inline">\(\frac{4}{7}\)</span></p></li>
+</ul>
+<p><strong>Expected payoffs:</strong></p>
+<p>For Player 1: <span class="math display">\[EU_1^* = 4 \times \frac{3}{7} = \frac{12}{7} \approx 1.71\]</span></p>
+<p>For Player 2: <span class="math display">\[EU_2^* = 4 \times \frac{3}{7} = \frac{12}{7} \approx 1.71\]</span></p>
+<p><strong>Interesting:</strong> Both get same expected payoff despite asymmetric game!</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="support-of-mixed-strategies" class="title-slide slide level1 center">
+<h1>Support of Mixed Strategies</h1>
+
+</section>
+<section id="what-is-support" class="slide level2">
+<h2>What is Support?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="definition-1">Definition</h3>
+<p>The <strong>support</strong> of a mixed strategy is the set of pure strategies that are played with <strong>positive probability</strong>.</p>
+<p><strong>Example 1:</strong></p>
+<p>Strategy: <span class="math inline">\((0.6, 0.4)\)</span> [60% U, 40% D]</p>
+<p><strong>Support:</strong> {U, D} (both strategies)</p>
+<p><strong>Example 2:</strong></p>
+<p>Strategy: <span class="math inline">\((1, 0)\)</span> [100% U, 0% D]</p>
+<p><strong>Support:</strong> {U} (only U)</p>
+</div><div class="column" style="width:50%;">
+<h3 id="key-property">Key Property</h3>
+<p><strong>In a mixed strategy Nash equilibrium:</strong></p>
+<p>All strategies in the support must give the <strong>same expected utility</strong>.</p>
+<p><strong>Why?</strong></p>
+<p>If one gave higher payoff, you’d play it with probability 1!</p>
+<p><strong>Example:</strong></p>
+<p>If <span class="math inline">\(EU(U) = 5\)</span> and <span class="math inline">\(EU(D) = 3\)</span>, you wouldn’t mix—you’d just play U.</p>
+<p>For mixing to occur: <span class="math inline">\(EU(U) = EU(D)\)</span></p>
+</div></div>
+</section>
+<section id="using-support-to-find-equilibria" class="slide level2">
+<h2>Using Support to Find Equilibria</h2>
+<h3 id="strategy">Strategy</h3>
+<p><strong>Step 1:</strong> Guess which strategies will be in the support</p>
+<p><strong>Step 2:</strong> Set expected utilities equal for those strategies</p>
+<p><strong>Step 3:</strong> Solve for mixing probabilities</p>
+<p><strong>Step 4:</strong> Verify:</p>
+<ul>
+<li>Probabilities are between 0 and 1</li>
+<li>Strategies outside support give lower expected utility</li>
+</ul>
+<h3 id="example-battle-of-sexes-mixed-equilibrium">Example: Battle of Sexes Mixed Equilibrium</h3>
+<p><strong>Support:</strong> {Opera, Football} for both players</p>
+<p><strong>Verification needed:</strong></p>
+<ul>
+<li><span class="math inline">\(0 &lt; p &lt; 1\)</span> ✓ (we got <span class="math inline">\(p = 2/3\)</span>)</li>
+<li><span class="math inline">\(0 &lt; q &lt; 1\)</span> ✓ (we got <span class="math inline">\(q = 1/3\)</span>)</li>
+</ul>
+<p>Both confirmed, so our solution is valid!</p>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="dominated-strategies-and-mixing" class="title-slide slide level1 center">
+<h1>Dominated Strategies and Mixing</h1>
+
+</section>
+<section id="important-theorem" class="slide level2 scrollable">
+<h2>Important Theorem</h2>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Dominated Strategies Are Never in Support</strong></p>
+</div>
+<div class="callout-content">
+<p><strong>A strictly dominated strategy is NEVER played with positive probability in any mixed strategy Nash equilibrium.</strong></p>
+</div>
+</div>
+</div>
+<h3 id="why-this-matters">Why This Matters</h3>
+<p><strong>Implication:</strong> Before finding mixed equilibria, <strong>eliminate dominated strategies first!</strong></p>
+<p><strong>Process:</strong></p>
+<ol type="1">
+<li>Use IESDS (Iterated Elimination of Strictly Dominated Strategies)</li>
+<li>Reduce the game</li>
+<li>Find mixed equilibria in the reduced game</li>
+</ol>
+</section>
+<section id="example-eliminating-before-mixing" class="slide level2">
+<h2>Example: Eliminating Before Mixing</h2>
+<h3 id="original-game">Original Game</h3>
+<pre><code>              Player 2
+              L      M      R
+Player 1    
+U           3      2      0
+M           4      3      1
+D           2      1      3</code></pre>
+<h3 id="step-1-check-for-dominance">Step 1: Check for dominance</h3>
+<p><strong>Does M dominate U for Player 1?</strong></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">P2 Plays</th>
+<th style="text-align: center;">U</th>
+<th style="text-align: center;">M</th>
+<th style="text-align: center;">Winner</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">L</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">M (4&gt;3) ✓</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">M</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">M (3&gt;2) ✓</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">R</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">M (1&gt;0) ✓</td>
+</tr>
+</tbody>
+</table>
+<p><strong>YES! M strictly dominates U → Eliminate U</strong></p>
+</section>
+<section id="example-continued" class="slide level2">
+<h2>Example Continued</h2>
+<h3 id="after-eliminating-u">After Eliminating U</h3>
+<pre><code>              Player 2
+              L      M      R
+Player 1    
+M           4      3      1
+D           2      1      3</code></pre>
+<p><strong>Now find mixed equilibrium in this reduced 2×3 game</strong></p>
+<p><strong>Note:</strong> Player 2 might have dominated strategies too. Need to check columns as well!</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Simplification Power</strong></p>
+</div>
+<div class="callout-content">
+<p>Eliminating dominated strategies can dramatically simplify the search for mixed equilibria!</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="multiple-equilibria-and-equilibrium-selection" class="title-slide slide level1 center">
+<h1>Multiple Equilibria and Equilibrium Selection</h1>
+
+</section>
+<section id="games-with-multiple-equilibria" class="slide level2">
+<h2>Games with Multiple Equilibria</h2>
+<h3 id="common-patterns">Common Patterns</h3>
+<div class="panel-tabset">
+<ul id="tabset-2" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-2-1">Coordination Games</a></li><li><a href="#tabset-2-2">Matching Pennies Type</a></li><li><a href="#tabset-2-3">Multiple Pure + Mixed</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1">
+<p><strong>Example: Battle of Sexes</strong></p>
+<ul>
+<li>Two pure strategy equilibria</li>
+<li>One mixed strategy equilibrium</li>
+<li><strong>Total: 3 equilibria</strong></li>
+</ul>
+<p><strong>Challenge:</strong> Which will players choose?</p>
+</div>
+<div id="tabset-2-2">
+<p><strong>Example: Matching Pennies</strong></p>
+<ul>
+<li>Zero pure strategy equilibria</li>
+<li>One mixed strategy equilibrium</li>
+<li><strong>Total: 1 equilibrium (mixed)</strong></li>
+</ul>
+<p><strong>Unique prediction!</strong></p>
+</div>
+<div id="tabset-2-3">
+<p><strong>Some games have:</strong></p>
+<ul>
+<li>Multiple pure equilibria</li>
+<li>Multiple mixed equilibria</li>
+<li><strong>Very complex!</strong></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="equilibrium-selection-problem" class="slide level2 scrollable">
+<h2>Equilibrium Selection Problem</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="the-challenge">The Challenge</h3>
+<p>When multiple equilibria exist, which one will players play?</p>
+<p><strong>Game theory can’t always tell us!</strong></p>
+<p><strong>Factors that might help:</strong></p>
+<ul>
+<li><strong>Payoff dominance:</strong> Choose equilibrium with higher payoffs</li>
+<li><strong>Risk dominance:</strong> Choose safer equilibrium</li>
+<li><strong>Focal points:</strong> Obvious or natural choices</li>
+<li><strong>Communication:</strong> Pre-play discussion</li>
+<li><strong>Conventions:</strong> Established norms</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="battle-of-sexes-example">Battle of Sexes Example</h3>
+<p><strong>Three equilibria:</strong></p>
+<ol type="1">
+<li>(Opera, Opera) → (2, 1)</li>
+<li>(Football, Football) → (1, 2)</li>
+<li>Mixed → (~0.67, ~0.67)</li>
+</ol>
+<p><strong>Which will occur?</strong></p>
+<ul>
+<li>Depends on context</li>
+<li>Maybe they alternate days?</li>
+<li>Maybe communicate beforehand?</li>
+<li>Cultural norms might help</li>
+</ul>
+<p><strong>Game theory predicts possibilities, not certainties!</strong></p>
+</div></div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="applications-of-mixed-strategies" class="title-slide slide level1 center">
+<h1>Applications of Mixed Strategies</h1>
+
+</section>
+<section id="real-world-applications" class="slide level2">
+<h2>Real-World Applications</h2>
+<div class="panel-tabset">
+<ul id="tabset-3" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-3-1">Sports</a></li><li><a href="#tabset-3-2">Security</a></li><li><a href="#tabset-3-3">Business</a></li></ul>
+<div class="tab-content">
+<div id="tabset-3-1">
+<p><strong>Tennis Serves:</strong></p>
+<ul>
+<li>Server mixes between left/right</li>
+<li>Receiver mixes between guessing left/right</li>
+<li>Professional players approximate Nash equilibrium!</li>
+</ul>
+<p><strong>Penalty Kicks:</strong></p>
+<ul>
+<li>Kicker mixes between left/center/right</li>
+<li>Goalie mixes between diving left/right</li>
+<li>Empirical data shows near-optimal mixing</li>
+</ul>
+<p><strong>Baseball Pitching:</strong></p>
+<ul>
+<li>Pitcher mixes fastball/curveball</li>
+<li>Batter anticipates but can’t predict perfectly</li>
+</ul>
+</div>
+<div id="tabset-3-2">
+<p><strong>Airport Security:</strong></p>
+<ul>
+<li>Random bag checks</li>
+<li>Unpredictable patrol routes</li>
+<li>Makes attacks harder to plan</li>
+</ul>
+<p><strong>Police Patrols:</strong></p>
+<ul>
+<li>Random timing and routes</li>
+<li>Criminals can’t predict presence</li>
+</ul>
+<p><strong>Cybersecurity:</strong></p>
+<ul>
+<li>Random password requirements</li>
+<li>Unpredictable security audits</li>
+</ul>
+</div>
+<div id="tabset-3-3">
+<p><strong>Pricing Strategies:</strong></p>
+<ul>
+<li>Random sales and discounts</li>
+<li>Keeps competitors guessing</li>
+</ul>
+<p><strong>Quality Inspections:</strong></p>
+<ul>
+<li>Random product sampling</li>
+<li>Prevents predictable cheating</li>
+</ul>
+<p><strong>Advertising:</strong></p>
+<ul>
+<li>Mix of different media channels</li>
+<li>Unpredictable campaign timing</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="empirical-evidence-do-people-actually-mix" class="slide level2">
+<h2>Empirical Evidence: Do People Actually Mix?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="laboratory-experiments">Laboratory Experiments</h3>
+<p><strong>Finding:</strong> People approximately follow mixed strategy predictions in simple games!</p>
+<p><strong>Evidence:</strong></p>
+<ul>
+<li>Matching Pennies: Close to 50-50</li>
+<li>Rock-Paper-Scissors: Close to equal probabilities</li>
+<li>More complex games: Some deviations</li>
+</ul>
+<p><strong>Deviations from Theory:</strong></p>
+<ul>
+<li>People avoid true randomness</li>
+<li>Patterns emerge over time</li>
+<li>Learning occurs with experience</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="professional-settings">Professional Settings</h3>
+<p><strong>Tennis Research (Walker &amp; Wooders, 2001):</strong></p>
+<ul>
+<li>Analyzed thousands of serves</li>
+<li>Found serve direction approximately follows Nash equilibrium</li>
+<li>Pros mix optimally!</li>
+</ul>
+<p><strong>Soccer Penalties (Palacios-Huerta, 2003):</strong></p>
+<ul>
+<li>Professional players mix near optimally</li>
+<li>Success rates balanced across directions</li>
+</ul>
+<p><strong>Key Insight:</strong></p>
+<p>High stakes + experience → behavior closer to Nash predictions</p>
+</div></div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="computing-mixed-strategy-equilibria-summary" class="title-slide slide level1 center">
+<h1>Computing Mixed Strategy Equilibria: Summary</h1>
+
+</section>
+<section id="step-by-step-process-1" class="slide level2">
+<h2>Step-by-Step Process</h2>
+<h3 id="complete-algorithm">Complete Algorithm</h3>
+<p><strong>1. Check for Pure Strategy Equilibria</strong></p>
+<ul>
+<li>Use underline method</li>
+<li>If pure equilibrium exists, done!</li>
+</ul>
+<p><strong>2. Eliminate Dominated Strategies</strong></p>
+<ul>
+<li>Use IESDS to simplify</li>
+<li>Reduces dimensionality of problem</li>
+</ul>
+<p><strong>3. Set Up Indifference Equations</strong></p>
+<ul>
+<li>Make opponent indifferent between their strategies</li>
+<li>One equation per player</li>
+</ul>
+<p><strong>4. Solve the System</strong></p>
+<ul>
+<li>Algebra to find mixing probabilities</li>
+<li>Usually straightforward for 2×2 games</li>
+</ul>
+<p><strong>5. Verify the Solution</strong></p>
+<ul>
+<li>Check: <span class="math inline">\(0 \leq p \leq 1\)</span></li>
+<li>Check: Strategies outside support yield lower payoffs</li>
+<li>Check: No profitable deviations</li>
+</ul>
+</section>
+<section id="common-mistakes-to-avoid" class="slide level2">
+<h2>Common Mistakes to Avoid</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="mathematical-errors">Mathematical Errors</h3>
+<p><strong>❌ Wrong:</strong></p>
+<p>Setting up indifference for wrong player</p>
+<p><strong>✓ Correct:</strong></p>
+<p>Your probabilities make <strong>opponent</strong> indifferent</p>
+<p><strong>❌ Wrong:</strong></p>
+<p>Forgetting to check if <span class="math inline">\(0 \leq p \leq 1\)</span></p>
+<p><strong>✓ Correct:</strong></p>
+<p>Always verify probabilities are valid</p>
+<p><strong>❌ Wrong:</strong></p>
+<p>Solving for probabilities that maximize own payoff</p>
+<p><strong>✓ Correct:</strong></p>
+<p>Solve to make opponent indifferent</p>
+</div><div class="column" style="width:50%;">
+<h3 id="conceptual-errors">Conceptual Errors</h3>
+<p><strong>❌ Wrong:</strong></p>
+<p>“I should mix to maximize my payoff”</p>
+<p><strong>✓ Correct:</strong></p>
+<p>“I should mix to make opponent indifferent, which prevents exploitation”</p>
+<p><strong>❌ Wrong:</strong></p>
+<p>“If EU(U) &gt; EU(D), I should mix anyway”</p>
+<p><strong>✓ Correct:</strong></p>
+<p>“If EU(U) &gt; EU(D), play U with probability 1”</p>
+<p><strong>❌ Wrong:</strong></p>
+<p>“Mixed strategies always give higher payoffs”</p>
+<p><strong>✓ Correct:</strong></p>
+<p>“Mixed equilibria often give <strong>lower</strong> payoffs than pure equilibria”</p>
+</div></div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="advanced-topic-33-and-larger-games" class="title-slide slide level1 center">
+<h1>Advanced Topic: 3×3 and Larger Games</h1>
+
+</section>
+<section id="challenges-with-larger-games" class="slide level2 scrollable">
+<h2>Challenges with Larger Games</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="complexity-increases">Complexity Increases</h3>
+<p><strong>2×2 games:</strong> 2 equations, 2 unknowns</p>
+<p><strong>3×3 games:</strong> More complex!</p>
+<ul>
+<li>Might not have full support</li>
+<li>Might mix over only 2 strategies</li>
+<li>Multiple mixed equilibria possible</li>
+</ul>
+<p><strong>General n×m games:</strong></p>
+<ul>
+<li>Very difficult to solve by hand</li>
+<li>Need computational methods</li>
+<li>Support enumeration approach</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="solution-approaches">Solution Approaches</h3>
+<p><strong>For 3×3 games:</strong></p>
+<ol type="1">
+<li>Check all possible supports</li>
+<li>For each support, set up indifference</li>
+<li>Solve and verify</li>
+</ol>
+<p><strong>Computational Tools:</strong></p>
+<ul>
+<li>Gambit software</li>
+<li>MATLAB/Python algorithms</li>
+<li>Linear programming methods</li>
+</ul>
+<p><strong>Practical Advice:</strong></p>
+<p>For games larger than 2×2, use software!</p>
+</div></div>
+</section>
+<section id="example-33-game-setup" class="slide level2 scrollable">
+<h2>Example: 3×3 Game Setup</h2>
+<pre><code>              Player 2
+              L      M      R
+Player 1    
+U           3      0      5
+M           1      4      2
+D           0      3      1</code></pre>
+<p><strong>Possible supports to check:</strong></p>
+<ol type="1">
+<li>Full support {U,M,D} × {L,M,R}</li>
+<li>Partial: {U,M} × {L,M}</li>
+<li>Partial: {U,M} × {L,R}</li>
+<li>Partial: {U,D} × {M,R}</li>
+<li>… many more!</li>
+</ol>
+<p><strong>For each, solve indifference equations and verify.</strong></p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>This is tedious by hand! In practice, use computational tools for games larger than 2×2.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="mixed-strategies-vs.-randomization-in-nature" class="title-slide slide level1 center">
+<h1>Mixed Strategies vs.&nbsp;Randomization in Nature</h1>
+
+</section>
+<section id="is-randomization-really-happening" class="slide level2">
+<h2>Is Randomization Really Happening?</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="interpretation-1-actual-randomization">Interpretation 1: Actual Randomization</h3>
+<p><strong>Players literally flip coins or use random devices</strong></p>
+<p><strong>Examples:</strong></p>
+<ul>
+<li>Tennis player doesn’t decide until last moment</li>
+<li>Security guard uses random number generator</li>
+<li>Poker player uses second hand of watch</li>
+</ul>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>Guarantees unpredictability</li>
+<li>Matches theory exactly</li>
+</ul>
+<p><strong>Cons:</strong></p>
+<ul>
+<li>Requires commitment device</li>
+<li>Not always practical</li>
+</ul>
+</div><div class="column" style="width:50%;">
+<h3 id="interpretation-2-population-mixing">Interpretation 2: Population Mixing</h3>
+<p><strong>Different players in population play different pure strategies</strong></p>
+<p><strong>Example:</strong></p>
+<ul>
+<li>In population, 60% play U, 40% play D</li>
+<li>From opponent’s view, facing a “random” draw</li>
+<li>No individual randomizes</li>
+</ul>
+<p><strong>Pros:</strong></p>
+<ul>
+<li>More realistic in some contexts</li>
+<li>Explains aggregate behavior</li>
+</ul>
+<p><strong>Evolutionary Game Theory:</strong></p>
+<ul>
+<li>Populations evolve to mixed equilibrium frequencies</li>
+<li>No individual needs to randomize!</li>
+</ul>
+</div></div>
+</section>
+<section id="evolutionary-stability" class="slide level2">
+<h2>Evolutionary Stability</h2>
+<h3 id="mixed-strategies-in-evolution">Mixed Strategies in Evolution</h3>
+<p><strong>Key Insight:</strong></p>
+<p>Mixed strategy equilibria can emerge from populations where individuals play pure strategies!</p>
+<p><strong>Example: Hawk-Dove Game</strong></p>
+<ul>
+<li>Hawks: Always aggressive (pure strategy)</li>
+<li>Doves: Always peaceful (pure strategy)</li>
+<li><strong>Population equilibrium:</strong> Some % Hawks, rest Doves</li>
+<li><strong>Equivalent to mixed strategy equilibrium!</strong></li>
+</ul>
+<p><strong>Neither interpretation is “wrong”:</strong></p>
+<ul>
+<li>Individual randomization: Appropriate for sports, poker</li>
+<li>Population mixing: Appropriate for biology, large populations</li>
+</ul>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="practice-problems" class="title-slide slide level1 center">
+<h1>Practice Problems</h1>
+
+</section>
+<section id="problem-1-simple-matching-game" class="slide level2 scrollable">
+<h2>Problem 1: Simple Matching Game</h2>
+<pre><code>              Player 2
+              A      B
+Player 1    
+A           (1,-1) (-1,1)
+B           (-1,1) (1,-1)</code></pre>
+<p><strong>Tasks:</strong></p>
+<ol type="1">
+<li>Verify no pure strategy Nash equilibrium exists</li>
+<li>Find the mixed strategy Nash equilibrium</li>
+<li>Calculate expected payoffs at equilibrium</li>
+</ol>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Hint</strong></p>
+</div>
+<div class="callout-content">
+<p>This is the same structure as Matching Pennies. Use the indifference principle!</p>
+</div>
+</div>
+</div>
+</section>
+<section id="problem-2-modified-battle-of-sexes" class="slide level2 scrollable">
+<h2>Problem 2: Modified Battle of Sexes</h2>
+<pre><code>              Player 2
+              C      D
+Player 1    
+C           (3,2)  (0,0)
+D           (0,0)  (2,3)</code></pre>
+<p><strong>Tasks:</strong></p>
+<ol type="1">
+<li>Find all pure strategy Nash equilibria</li>
+<li>Find the mixed strategy Nash equilibrium</li>
+<li>Compare expected payoffs between pure and mixed equilibria</li>
+</ol>
+</section>
+<section id="problem-3-asymmetric-payoffs" class="slide level2 scrollable">
+<h2>Problem 3: Asymmetric Payoffs</h2>
+<pre><code>              Player 2
+              L      R
+Player 1    
+U           (2,1)  (0,0)
+D           (0,0)  (1,2)</code></pre>
+<p><strong>Tasks:</strong></p>
+<ol type="1">
+<li>Find all Nash equilibria (pure and mixed)</li>
+<li>Calculate mixing probabilities for mixed equilibrium</li>
+<li>Determine expected payoffs</li>
+</ol>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Approach</strong></p>
+</div>
+<div class="callout-content">
+<p>Start by checking for pure equilibria with underline method, then set up indifference equations!</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+</section></section>
+<section>
+<section id="key-takeaways" class="title-slide slide level1 center">
+<h1>Key Takeaways</h1>
+
+</section>
+<section id="summary-of-mixed-strategies" class="slide level2">
+<h2>Summary of Mixed Strategies</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<h3 id="core-concepts">Core Concepts</h3>
+<p><strong>1. Mixed Strategy:</strong></p>
+<p>Probability distribution over pure strategies</p>
+<p><strong>2. Expected Utility:</strong></p>
+<p>Weighted average of payoffs</p>
+<p><strong>3. Indifference Principle:</strong></p>
+<p>In equilibrium, player is indifferent between strategies in support</p>
+<p><strong>4. Nash’s Theorem:</strong></p>
+<p>Every finite game has at least one Nash equilibrium (possibly mixed)</p>
+<p><strong>5. Dominated Strategies:</strong></p>
+<p>Never played in equilibrium, even mixed ones</p>
+</div><div class="column" style="width:50%;">
+<h3 id="practical-insights">Practical Insights</h3>
+<p><strong>When to Mix:</strong></p>
+<ul>
+<li>When predictability hurts you</li>
+<li>When no pure equilibrium exists</li>
+<li>To prevent exploitation</li>
+</ul>
+<p><strong>How to Find Equilibria:</strong></p>
+<ul>
+<li>Make opponent indifferent</li>
+<li>Solve indifference equations</li>
+<li>Verify solution</li>
+</ul>
+<p><strong>Applications:</strong></p>
+<ul>
+<li>Sports (serves, penalty kicks)</li>
+<li>Security (patrols, inspections)</li>
+<li>Business (pricing, advertising)</li>
+<li>Poker and gambling</li>
+</ul>
+</div></div>
+</section>
+<section id="comparison-pure-vs.-mixed-equilibria" class="slide level2">
+<h2>Comparison: Pure vs.&nbsp;Mixed Equilibria</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 42%">
+<col style="width: 43%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Pure Strategy Equilibrium</th>
+<th style="text-align: left;">Mixed Strategy Equilibrium</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Strategy</strong></td>
+<td style="text-align: left;">Play one action always</td>
+<td style="text-align: left;">Randomize between actions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Predictability</strong></td>
+<td style="text-align: left;">Fully predictable</td>
+<td style="text-align: left;">Unpredictable</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>When to Use</strong></td>
+<td style="text-align: left;">When coordination benefits</td>
+<td style="text-align: left;">When unpredictability benefits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Payoffs</strong></td>
+<td style="text-align: left;">Usually higher</td>
+<td style="text-align: left;">Often lower than pure</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Indifference</strong></td>
+<td style="text-align: left;">Not required</td>
+<td style="text-align: left;">Required for mixing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Examples</strong></td>
+<td style="text-align: left;">Prisoner’s Dilemma</td>
+<td style="text-align: left;">Matching Pennies</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Real World</strong></td>
+<td style="text-align: left;">Advertising at equilibrium</td>
+<td style="text-align: left;">Tennis serves</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-big-picture" class="slide level2">
+<h2>The Big Picture</h2>
+<div class="cell" data-reveal="true" data-fig-width="12" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class=""><p></p>
+<div>
+<pre class="mermaid mermaid-js">%%{init: {'theme':'base', 'themeVariables': {'background':'#ffffff','mainBkg':'#ffffff'}}}%%
+graph TD
+    A[Game Theory Problem] --&gt; B{Pure Strategy&lt;br/&gt;Equilibrium Exists?}
+    B --&gt;|Yes| C[Use Pure Strategy&lt;br/&gt;Nash Equilibrium]
+    B --&gt;|No| D[Find Mixed Strategy&lt;br/&gt;Nash Equilibrium]
+    
+    D --&gt; E[Make Opponent&lt;br/&gt;Indifferent]
+    E --&gt; F[Solve for&lt;br/&gt;Probabilities]
+    F --&gt; G[Verify Solution]
+    
+    C --&gt; H[Predict Outcome]
+    G --&gt; H
+    
+    style A fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
+    style B fill:#fff9c4,stroke:#f57f17,stroke-width:3px
+    style C fill:#c8e6c9,stroke:#388e3c,stroke-width:3px
+    style D fill:#ffccbc,stroke:#d84315,stroke-width:3px
+    style H fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+
+<div style="text-align:center; margin-top: 80px;">
+<h1 style="color: #8e44ad;">
+Thank You!
+</h1>
+<p style="font-size: 1.3em; margin-top: 20px;">
+Questions?
+</p>
+<p style="margin-top: 30px; color: #666;">
+MIN Sothearith<br> Institute of Technology of Cambodia
+</p>
+</div>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="game_theory_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="game_theory_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="game_theory_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="game_theory_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="game_theory_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="game_theory_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="game_theory_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="game_theory_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="game_theory_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="game_theory_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="game_theory_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

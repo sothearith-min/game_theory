@@ -1,0 +1,309 @@
+/*-- scss:defaults --*/
+
+// Minimal Red Theme
+$primary-red: #2980b9;
+$dark-red: #5A7ACD;
+$light-red: #764ba2;
+$accent-gray: #34495e;
+$light-bg: #ffffff;
+$soft-gray: #ecf0f1;
+
+$presentation-font-size-root: 32px;
+
+
+
+/*-- scss:rules --*/
+.reveal {
+  font-family: "Palatino Linotype", "Palatino", "Book Antiqua", serif;
+  color: #2c3e50;
+  font-size: 32px;
+}
+
+
+.reveal h1 {
+  font-size: 2.2em;
+  font-weight: 700;
+  color: $primary-red;
+  margin-bottom: 0.5em;
+  letter-spacing: -0.02em;
+}
+
+.reveal h2 {
+  font-size: 1.6em;
+  font-weight: 600;
+  color: $dark-red;
+  margin-bottom: 0.8em;
+  border-bottom: 3px solid $light-red;
+  padding-bottom: 0.3em;
+  display: inline-block;
+  min-width: 50%;
+}
+
+.reveal h3 {
+  font-size: 1.2em;
+  font-weight: 600;
+  color: $accent-gray;
+  margin-top: 1em;
+}
+
+// Section backgrounds
+.reveal section[data-background-color="#c0392b"] h1,
+.reveal section[data-background-color="#c0392b"] h2 {
+  color: white;
+  border: none;
+}
+
+.reveal section[data-background-color="#922b21"] h1,
+.reveal section[data-background-color="#922b21"] h2 {
+  color: white;
+  border: none;
+}
+
+// Beautiful tables
+.reveal table {
+  margin: 1.5em auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.75em;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.reveal table th {
+  background: linear-gradient(135deg, $dark-red 0%, $primary-red 100%);
+  color: white;
+  font-weight: 600;
+  padding: 0.8em 1.2em;
+  border: none;
+}
+
+.reveal table td {
+  padding: 0.7em 1em;
+  border: 1px solid #e0e0e0;
+  background: white;
+}
+
+.reveal table tbody tr:hover {
+  background-color: #fff5f5;
+  transition: background-color 0.2s;
+}
+
+.reveal table td strong,
+.reveal table td b {
+  color: $primary-red;
+  font-weight: 700;
+  background-color: #ffe6e6;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+}
+
+// Callout boxes - the star of the show!
+.reveal .callout {
+  margin: 1.5em 0;
+  padding: 1.2em 1.5em;
+  border-radius: 8px;
+  border-left: 5px solid;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.reveal .callout-note {
+  background-color: #fff9f9;
+  border-color: $light-red;
+}
+
+.reveal .callout-note .callout-title {
+  color: $primary-red;
+  font-weight: 700;
+}
+
+.reveal .callout-tip {
+  background-color: #f0f8ff;
+  border-color: #3498db;
+}
+
+.reveal .callout-tip .callout-title {
+  color: #2980b9;
+  font-weight: 700;
+}
+
+.reveal .callout-warning {
+  background-color: #fffbf0;
+  border-color: #f39c12;
+}
+
+.reveal .callout-warning .callout-title {
+  color: #e67e22;
+  font-weight: 700;
+}
+
+.reveal .callout-important {
+  background-color: #fff0f0;
+  border-color: $dark-red;
+}
+
+.reveal .callout-important .callout-title {
+  color: $dark-red;
+  font-weight: 700;
+}
+
+.reveal .callout-caution {
+  background-color: #fff5f0;
+  border-color: #e74c3c;
+}
+
+.reveal .callout-caution .callout-title {
+  color: #c0392b;
+  font-weight: 700;
+}
+
+// Lists - clean and minimal
+.reveal ul, .reveal ol {
+  line-height: 1.8;
+  margin-left: 0;
+  padding-left: 1.5em;
+}
+
+.reveal ul li {
+  margin-bottom: 0.5em;
+}
+
+.reveal ul li::marker {
+  color: $light-red;
+  font-weight: bold;
+}
+
+.reveal ol li::marker {
+  color: $primary-red;
+  font-weight: bold;
+}
+
+// Code
+.reveal code {
+  background-color: $soft-gray;
+  color: $dark-red;
+  padding: 0.2em 0.5em;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-family: 'Monaco', 'Courier New', monospace;
+}
+
+.reveal pre {
+  background-color: #2c3e50;
+  border-radius: 8px;
+  padding: 1em;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.reveal pre code {
+  background: transparent;
+  color: #ecf0f1;
+  padding: 0;
+}
+
+// Emphasis
+.reveal strong {
+  color: $primary-red;
+  font-weight: 700;
+}
+
+.reveal em {
+  color: $dark-red;
+  font-style: italic;
+}
+
+// Blockquotes - elegant style
+.reveal blockquote {
+  background: linear-gradient(to right, #fff5f5 0%, white 100%);
+  border-left: 5px solid $light-red;
+  padding: 1em 1.5em;
+  margin: 1.5em 0;
+  font-style: italic;
+  color: $accent-gray;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  border-radius: 0 8px 8px 0;
+}
+
+// Columns
+.reveal .columns {
+  display: flex;
+  gap: 2em;
+  align-items: flex-start;
+}
+
+.reveal .column {
+  flex: 1;
+}
+
+// Slide number
+.reveal .slide-number {
+  background-color: $primary-red;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+// Progress bar
+.reveal .progress {
+  background: rgba(0,0,0,0.1);
+  height: 3px;
+}
+
+.reveal .progress span {
+  background: $light-red;
+}
+
+// Links
+.reveal a {
+  color: $primary-red;
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.reveal a:hover {
+  border-bottom-color: $light-red;
+}
+
+// Special boxes for examples
+.example-box {
+  background: linear-gradient(135deg, #fff 0%, #fff9f9 100%);
+  border: 2px solid $light-red;
+  border-radius: 12px;
+  padding: 1.5em;
+  margin: 1em 0;
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.1);
+}
+
+.example-box h3 {
+  margin-top: 0;
+  color: $primary-red;
+}
+
+// Step indicators
+.step-indicator {
+  display: inline-block;
+  background: linear-gradient(135deg, $dark-red, $primary-red);
+  color: white;
+  padding: 0.3em 0.8em;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.85em;
+  margin-right: 0.5em;
+}
+
+// Fragment animations
+.reveal .fragment {
+  transition: all 0.3s ease;
+}
+
+// Print styles
+@media print {
+  .reveal table th {
+    background: $primary-red !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

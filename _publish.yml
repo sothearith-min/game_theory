@@ -1,0 +1,4 @@
+- source: game_theory.qmd
+  quarto-pub:
+    - id: 61ea71b3-9923-4095-912e-6155d2abf0f8
+      url: https://sothearith-min.quarto.pub/game_theory

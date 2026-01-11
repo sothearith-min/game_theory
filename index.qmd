@@ -1,0 +1,1542 @@
+---
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    transition: slide
+    slide-number: true
+    chalkboard: true
+    scrollable: true
+---
+
+<div style="text-align:center; margin-top: 60px; line-height: 1.4;">
+  
+  <h1 style="font-size: 3.1em; font-weight: 700; color: #2980b9; margin-bottom: 10px;">
+     Game Theory
+  </h1>
+
+  <h2 style="font-size: 1.6em; font-weight: 500; color: #555;">
+     Mixed Strategies
+  </h2>
+
+  <div style="border-bottom: 4px solid #3498db; width: 45%; margin: 18px auto;"></div>
+
+  <h3 style="margin-top: 25px; font-weight: 500;">
+    MIN Sothearith
+  </h3>
+
+  <h4 style="font-weight: 400; color: #666;">
+    Institute of Technology of Cambodia
+  </h4>
+
+</div>
+
+# Introduction to Mixed Strategies
+
+## When Pure Strategies Aren't Enough
+
+::: {.columns}
+::: {.column width="50%"}
+**Recall: Matching Pennies**
+
+```
+              Player 2
+              Heads    Tails
+Player 1    
+Heads        (1,-1)   (-1,1)
+Tails        (-1,1)   (1,-1)
+```
+
+**Problem:**
+
+- No pure strategy Nash equilibrium exists!
+- Any predictable pattern can be exploited
+- Players want to be unpredictable
+
+**Question:** What should players do?
+:::
+
+::: {.column width="50%"}
+**Real-World Examples:**
+
+🎾 **Tennis:** Server choosing direction
+
+⚽ **Soccer:** Penalty kick placement  
+
+🎲 **Poker:** Bluffing vs. folding
+
+🏈 **Football:** Run vs. pass plays
+
+🎮 **Rock-Paper-Scissors:** Ultimate mixed strategy game
+
+::: {.callout-tip}
+## Key Insight
+When being predictable hurts you, **randomize** your strategy!
+:::
+:::
+:::
+
+---
+
+## What is a Mixed Strategy?
+
+::: {.columns}
+::: {.column width="50%"}
+### Intuitive Definition
+
+A **mixed strategy** is when a player randomizes between two or more pure strategies according to specific probabilities.
+
+**Example:**
+
+Instead of always playing Heads, you:
+
+- Play Heads 50% of the time
+- Play Tails 50% of the time
+
+**Key Idea:**
+
+You make yourself **unpredictable** to your opponent!
+:::
+
+::: {.column width="50%"}
+### Formal Definition
+
+A mixed strategy is a **probability distribution** over pure strategies.
+
+**Notation:**
+
+Let $\sigma = (p, 1-p)$ where:
+
+- $p$ = probability of playing first pure strategy
+- $1-p$ = probability of playing second pure strategy
+- $0 \leq p \leq 1$
+
+**Special Cases:**
+
+- $p = 1$: Pure strategy (first action)
+- $p = 0$: Pure strategy (second action)  
+- $0 < p < 1$: Proper mixed strategy
+:::
+:::
+
+---
+
+## Pure vs. Mixed Strategies
+
+::: {.columns}
+::: {.column width="50%"}
+### Pure Strategy
+
+**Definition:** Always choose the same action
+
+**Characteristics:**
+
+- Deterministic choice
+- 100% probability on one action
+- Predictable behavior
+- No randomization
+
+**Example:**
+
+"I always choose Heads"
+
+$\sigma = (1, 0)$
+
+**Notation:**
+
+- $p = 1$ for Heads
+- $p = 0$ for Tails
+:::
+
+::: {.column width="50%"}
+### Mixed Strategy
+
+**Definition:** Randomize between actions with specific probabilities
+
+**Characteristics:**
+
+- Probabilistic choice
+- Probabilities sum to 1
+- Unpredictable behavior
+- Strategic randomization
+
+**Example:**
+
+"I choose Heads 70% of the time, Tails 30%"
+
+$\sigma = (0.7, 0.3)$
+
+**Why Mix?**
+
+Being unpredictable prevents exploitation!
+:::
+:::
+
+---
+
+## Visualizing Mixed Strategies
+
+### Probability Space
+
+```{mermaid}
+%%| fig-width: 10
+%%{init: {'theme':'base', 'themeVariables': {'background':'#ffffff','mainBkg':'#ffffff'}}}%%
+graph LR
+    A[p = 0<br/>Always Tails<br/>Pure Strategy] --> B[p = 0.25<br/>25% Heads<br/>75% Tails<br/>Mixed]
+    B --> C[p = 0.5<br/>50-50<br/>Mixed]
+    C --> D[p = 0.75<br/>75% Heads<br/>25% Tails<br/>Mixed]
+    D --> E[p = 1<br/>Always Heads<br/>Pure Strategy]
+    
+    style A fill:#ffcdd2,stroke:#c62828,stroke-width:3px
+    style B fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style C fill:#c8e6c9,stroke:#388e3c,stroke-width:3px
+    style D fill:#fff9c4,stroke:#f57f17,stroke-width:2px
+    style E fill:#bbdefb,stroke:#1976d2,stroke-width:3px
+```
+
+**Interpretation:**
+
+- **Endpoints (p=0, p=1):** Pure strategies
+- **Interior (0<p<1):** Mixed strategies
+- **Any point is a valid strategy!**
+
+---
+
+# Expected Utility and Best Responses
+
+## Expected Utility Concept
+
+::: {.columns}
+::: {.column width="50%"}
+### What is Expected Utility?
+
+**Definition:**
+
+The **average payoff** you expect to receive when playing a mixed strategy, given your beliefs about what your opponent will do.
+
+**Formula (Simple Case):**
+
+$$EU = p \cdot u(\text{Action 1}) + (1-p) \cdot u(\text{Action 2})$$
+
+**Key Idea:**
+
+Weighted average of payoffs, where weights are probabilities
+:::
+
+::: {.column width="50%"}
+### Simple Example
+
+**Game:** Flip a coin
+
+- Heads: Win $10
+- Tails: Win $0
+
+**If coin is fair (p=0.5):**
+
+$$EU = 0.5 \times 10 + 0.5 \times 0 = 5$$
+
+**Expected value: $5**
+
+**If coin is biased (p=0.7 for Heads):**
+
+$$EU = 0.7 \times 10 + 0.3 \times 0 = 7$$
+
+**Expected value: $7**
+:::
+:::
+
+---
+
+## Calculating Expected Utility Against Mixed Strategies
+
+### Setup
+
+**Player 1's payoff matrix:**
+
+```
+              Player 2
+              L        R
+Player 1    
+U           a        b
+D           c        d
+```
+
+**Player 2 plays mixed strategy:** $q$ = probability of L, $(1-q)$ = probability of R
+
+### Expected Utility Formulas
+
+**If Player 1 plays U:**
+
+$$EU_1(U, \sigma_2) = q \cdot a + (1-q) \cdot b$$
+
+**If Player 1 plays D:**
+
+$$EU_1(D, \sigma_2) = q \cdot c + (1-q) \cdot d$$
+
+**If Player 1 plays mixed strategy** $(p, 1-p)$:
+
+$$EU_1(\sigma_1, \sigma_2) = p \cdot [q \cdot a + (1-q) \cdot b] + (1-p) \cdot [q \cdot c + (1-q) \cdot d]$$
+
+---
+
+## Example: Computing Expected Utility
+
+### The Game
+
+```
+              Player 2
+              L      R
+Player 1    
+U           4      0
+D           0      4
+```
+
+**Player 2's mixed strategy:** $q = 0.6$ (plays L with 60% probability)
+
+### Player 1's Expected Utilities
+
+**If Player 1 plays U:**
+
+$$EU_1(U) = 0.6 \times 4 + 0.4 \times 0 = 2.4$$
+
+**If Player 1 plays D:**
+
+$$EU_1(D) = 0.6 \times 0 + 0.4 \times 4 = 1.6$$
+
+**Conclusion:** Player 1 should play **U** (since 2.4 > 1.6)
+
+---
+
+## Best Response to Mixed Strategies
+
+### Definition
+
+A **best response** to opponent's mixed strategy is the strategy (pure or mixed) that gives you the **highest expected utility**.
+
+### Finding Best Responses: Three Cases
+
+::: {.panel-tabset}
+
+### Case 1: One Pure Strategy Better
+
+If $EU(U) > EU(D)$:
+
+**Best response = Play U with probability 1**
+
+**Example:** If $EU(U) = 5$ and $EU(D) = 3$, play U
+
+### Case 2: Other Pure Strategy Better
+
+If $EU(D) > EU(U)$:
+
+**Best response = Play D with probability 1**
+
+**Example:** If $EU(U) = 2$ and $EU(D) = 6$, play D
+
+### Case 3: Indifferent
+
+If $EU(U) = EU(D)$:
+
+**Best response = ANY mixed strategy, including 50-50**
+
+**Example:** If $EU(U) = 4$ and $EU(D) = 4$, mix any way you want!
+
+:::
+
+---
+
+# Mixed Strategy Nash Equilibrium
+
+## What is a Mixed Strategy Nash Equilibrium?
+
+::: {.columns}
+::: {.column width="50%"}
+### Intuitive Definition
+
+A **Mixed Strategy Nash Equilibrium (MSNE)** is a situation where:
+
+1. Each player randomizes with specific probabilities
+2. Given opponent's randomization, each player is **indifferent** between their pure strategies
+3. No player wants to change their mixing probabilities
+
+**Key Property:**
+
+Each pure strategy in the mix must give the **same expected utility**!
+:::
+
+::: {.column width="50%"}
+### Formal Definition
+
+A mixed strategy profile $(\sigma_1^*, \sigma_2^*)$ is a Nash Equilibrium if:
+
+$$EU_i(\sigma_i^*, \sigma_{-i}^*) \geq EU_i(\sigma_i, \sigma_{-i}^*)$$
+
+for all players $i$ and all alternative strategies $\sigma_i$.
+
+**In words:**
+
+No player can increase their expected utility by unilaterally changing their mixing probabilities.
+:::
+:::
+
+::: {.callout-important}
+## Nash's Theorem (1950)
+**Every finite game has at least one Nash equilibrium (possibly in mixed strategies)!**
+:::
+
+---
+
+## The Indifference Principle
+
+### Core Insight
+
+**To make your opponent willing to randomize, you must make them indifferent between their pure strategies.**
+
+::: {.columns}
+::: {.column width="50%"}
+**Why is this true?**
+
+If Player 2 has:
+
+- $EU(L) = 5$
+- $EU(R) = 3$
+
+Then Player 2 would **always play L** (not mix!)
+
+**For Player 2 to mix**, we need:
+
+$$EU_2(L) = EU_2(R)$$
+
+Then Player 2 doesn't care which to play → willing to randomize!
+:::
+
+::: {.column width="50%"}
+**Your Mixing Probabilities:**
+
+**Your** mixing probabilities are chosen to make **your opponent** indifferent!
+
+**Opponent's Mixing Probabilities:**
+
+**Opponent's** mixing probabilities are chosen to make **you** indifferent!
+
+::: {.callout-tip}
+## Key Insight
+Mixed strategies are about making your **opponent** indifferent, not yourself!
+:::
+:::
+:::
+
+---
+
+## Finding Mixed Strategy Nash Equilibrium: The Method
+
+### Step-by-Step Process
+
+**Step 1:** Check for pure strategy Nash equilibria first
+
+- If pure equilibrium exists, you may not need mixed!
+- Use underline method from previous lecture
+
+**Step 2:** Set up indifference equations
+
+- Find probabilities that make opponent indifferent
+
+**Step 3:** Solve for Player 1's mixing probability (p)
+
+- Make Player 2 indifferent between their strategies
+
+**Step 4:** Solve for Player 2's mixing probability (q)
+
+- Make Player 1 indifferent between their strategies
+
+**Step 5:** Verify the solution
+
+- Check that probabilities are between 0 and 1
+- Verify no player wants to deviate
+
+---
+
+# Example 1: Matching Pennies
+
+## The Game Setup
+
+```
+              Player 2
+              Heads    Tails
+Player 1    
+Heads        (1,-1)   (-1,1)
+Tails        (-1,1)   (1,-1)
+```
+
+**Story:** Player 1 wins if pennies match, Player 2 wins if they differ
+
+**Step 1: Check for pure Nash equilibrium**
+
+From previous lecture, we know: **NO pure strategy equilibrium exists!**
+
+So we need to find the **mixed strategy equilibrium**.
+
+---
+
+## Finding Player 1's Mixing Probability
+
+### Step 2: Make Player 2 Indifferent
+
+**Let $p$ = probability that Player 1 plays Heads**
+
+**Player 2's expected utilities:**
+
+If Player 2 plays **Heads:**
+
+$$EU_2(H) = p \times (-1) + (1-p) \times 1 = -p + 1 - p = 1 - 2p$$
+
+If Player 2 plays **Tails:**
+
+$$EU_2(T) = p \times 1 + (1-p) \times (-1) = p - 1 + p = 2p - 1$$
+
+### Step 3: Set them equal (indifference condition)
+
+$$EU_2(H) = EU_2(T)$$
+
+$$1 - 2p = 2p - 1$$
+
+$$2 = 4p$$
+
+$$p^* = 0.5$$
+
+**Player 1 should play Heads with probability 0.5!**
+
+---
+
+## Finding Player 2's Mixing Probability
+
+### Make Player 1 Indifferent
+
+**Let $q$ = probability that Player 2 plays Heads**
+
+**Player 1's expected utilities:**
+
+If Player 1 plays **Heads:**
+
+$$EU_1(H) = q \times 1 + (1-q) \times (-1) = q - 1 + q = 2q - 1$$
+
+If Player 1 plays **Tails:**
+
+$$EU_1(T) = q \times (-1) + (1-q) \times 1 = -q + 1 - q = 1 - 2q$$
+
+### Set them equal
+
+$$EU_1(H) = EU_1(T)$$
+
+$$2q - 1 = 1 - 2q$$
+
+$$4q = 2$$
+
+$$q^* = 0.5$$
+
+**Player 2 should play Heads with probability 0.5!**
+
+---
+
+## Matching Pennies: Solution
+
+### Mixed Strategy Nash Equilibrium
+
+**Equilibrium strategies:**
+
+- **Player 1:** Play Heads with $p^* = 0.5$ (50-50 randomization)
+- **Player 2:** Play Heads with $q^* = 0.5$ (50-50 randomization)
+
+**Expected payoffs at equilibrium:**
+
+For Player 1:
+$$EU_1^* = 0.5 \times (2 \times 0.5 - 1) + 0.5 \times (1 - 2 \times 0.5) = 0.5 \times 0 + 0.5 \times 0 = 0$$
+
+For Player 2:
+$$EU_2^* = 0.5 \times (1 - 2 \times 0.5) + 0.5 \times (2 \times 0.5 - 1) = 0.5 \times 0 + 0.5 \times 0 = 0$$
+
+### Interpretation
+
+- Both players get expected payoff of **zero**
+- This is fair because the game is symmetric
+- Any deviation from 50-50 would be exploited by opponent!
+
+---
+
+# Example 2: Battle of the Sexes
+
+## The Game
+
+```
+              Wife
+              Opera  Football
+Husband    
+Opera        (2,1)  (0,0)
+Football     (0,0)  (1,2)
+```
+
+**Story:**
+
+- Husband prefers Football, Wife prefers Opera
+- Both prefer being together over being apart
+- Coordination problem!
+
+**Step 1: Pure Strategy Equilibria**
+
+From underline method:
+
+- **(Opera, Opera) = (2,1)** ✓ Pure Nash Equilibrium
+- **(Football, Football) = (1,2)** ✓ Pure Nash Equilibrium
+
+**But there's also a mixed strategy equilibrium!**
+
+---
+
+## Battle of Sexes: Finding Husband's Probability
+
+### Make Wife Indifferent
+
+**Let $p$ = probability Husband plays Opera**
+
+**Wife's expected utilities:**
+
+If Wife plays **Opera:**
+
+$$EU_W(O) = p \times 1 + (1-p) \times 0 = p$$
+
+If Wife plays **Football:**
+
+$$EU_W(F) = p \times 0 + (1-p) \times 2 = 2(1-p) = 2 - 2p$$
+
+### Indifference condition
+
+$$EU_W(O) = EU_W(F)$$
+
+$$p = 2 - 2p$$
+
+$$3p = 2$$
+
+$$p^* = \frac{2}{3}$$
+
+**Husband plays Opera with probability 2/3**
+
+---
+
+## Battle of Sexes: Finding Wife's Probability
+
+### Make Husband Indifferent
+
+**Let $q$ = probability Wife plays Opera**
+
+**Husband's expected utilities:**
+
+If Husband plays **Opera:**
+
+$$EU_H(O) = q \times 2 + (1-q) \times 0 = 2q$$
+
+If Husband plays **Football:**
+
+$$EU_H(F) = q \times 0 + (1-q) \times 1 = 1 - q$$
+
+### Indifference condition
+
+$$EU_H(O) = EU_H(F)$$
+
+$$2q = 1 - q$$
+
+$$3q = 1$$
+
+$$q^* = \frac{1}{3}$$
+
+**Wife plays Opera with probability 1/3**
+
+---
+
+## Battle of Sexes: Complete Solution
+
+### All Nash Equilibria
+
+**Pure Strategy Equilibria:**
+
+1. **(Opera, Opera)** → Payoffs: (2, 1)
+2. **(Football, Football)** → Payoffs: (1, 2)
+
+**Mixed Strategy Equilibrium:**
+
+3. **Husband:** $(p^* = \frac{2}{3}, \frac{1}{3})$ [Opera with prob 2/3]
+   
+   **Wife:** $(q^* = \frac{1}{3}, \frac{2}{3})$ [Opera with prob 1/3]
+
+**Expected payoffs in mixed equilibrium:**
+
+For Husband:
+$$EU_H^* = 2 \times \frac{1}{3} = \frac{2}{3}$$
+
+For Wife:
+$$EU_W^* = 1 \times \frac{1}{3} = \frac{1}{3} + 2 \times \frac{2}{3} \times \frac{1}{3} = \frac{2}{3}$$
+
+::: {.callout-warning}
+## Notice
+Mixed strategy gives **lower** payoffs than pure equilibria! Both would prefer coordination.
+:::
+
+---
+
+# Example 3: Asymmetric Game
+
+## The Game
+
+```
+              Player 2
+              L      R
+Player 1    
+U           (4,0)  (0,4)
+D           (0,3)  (3,0)
+```
+
+**Step 1: Check for pure equilibria**
+
+**Underline method:**
+
+```
+              Player 2
+              L      R
+Player 1    
+U          (4̲,0)  (0,4̲)
+D          (0,3̲)  (3̲,0)
+```
+
+**No pure strategy Nash equilibrium!** (No cell with both underlined)
+
+**Need to find mixed equilibrium.**
+
+---
+
+## Asymmetric Game: Player 1's Probability
+
+### Make Player 2 Indifferent
+
+**Let $p$ = probability Player 1 plays U**
+
+**Player 2's expected utilities:**
+
+If Player 2 plays **L:**
+
+$$EU_2(L) = p \times 0 + (1-p) \times 3 = 3(1-p) = 3 - 3p$$
+
+If Player 2 plays **R:**
+
+$$EU_2(R) = p \times 4 + (1-p) \times 0 = 4p$$
+
+### Indifference condition
+
+$$EU_2(L) = EU_2(R)$$
+
+$$3 - 3p = 4p$$
+
+$$3 = 7p$$
+
+$$p^* = \frac{3}{7}$$
+
+**Player 1 plays U with probability 3/7**
+
+---
+
+## Asymmetric Game: Player 2's Probability
+
+### Make Player 1 Indifferent
+
+**Let $q$ = probability Player 2 plays L**
+
+**Player 1's expected utilities:**
+
+If Player 1 plays **U:**
+
+$$EU_1(U) = q \times 4 + (1-q) \times 0 = 4q$$
+
+If Player 1 plays **D:**
+
+$$EU_1(D) = q \times 0 + (1-q) \times 3 = 3(1-q) = 3 - 3q$$
+
+### Indifference condition
+
+$$EU_1(U) = EU_1(D)$$
+
+$$4q = 3 - 3q$$
+
+$$7q = 3$$
+
+$$q^* = \frac{3}{7}$$
+
+**Player 2 plays L with probability 3/7**
+
+---
+
+## Asymmetric Game: Solution
+
+### Mixed Strategy Nash Equilibrium
+
+**Equilibrium strategies:**
+
+- **Player 1:** Play U with $p^* = \frac{3}{7}$, D with $\frac{4}{7}$
+
+- **Player 2:** Play L with $q^* = \frac{3}{7}$, R with $\frac{4}{7}$
+
+**Expected payoffs:**
+
+For Player 1:
+$$EU_1^* = 4 \times \frac{3}{7} = \frac{12}{7} \approx 1.71$$
+
+For Player 2:
+$$EU_2^* = 4 \times \frac{3}{7} = \frac{12}{7} \approx 1.71$$
+
+**Interesting:** Both get same expected payoff despite asymmetric game!
+
+---
+
+# Support of Mixed Strategies
+
+## What is Support?
+
+::: {.columns}
+::: {.column width="50%"}
+### Definition
+
+The **support** of a mixed strategy is the set of pure strategies that are played with **positive probability**.
+
+**Example 1:**
+
+Strategy: $(0.6, 0.4)$ [60% U, 40% D]
+
+**Support:** {U, D} (both strategies)
+
+**Example 2:**
+
+Strategy: $(1, 0)$ [100% U, 0% D]
+
+**Support:** {U} (only U)
+:::
+
+::: {.column width="50%"}
+### Key Property
+
+**In a mixed strategy Nash equilibrium:**
+
+All strategies in the support must give the **same expected utility**.
+
+**Why?**
+
+If one gave higher payoff, you'd play it with probability 1!
+
+**Example:**
+
+If $EU(U) = 5$ and $EU(D) = 3$, you wouldn't mix—you'd just play U.
+
+For mixing to occur: $EU(U) = EU(D)$
+:::
+:::
+
+---
+
+## Using Support to Find Equilibria
+
+### Strategy
+
+**Step 1:** Guess which strategies will be in the support
+
+**Step 2:** Set expected utilities equal for those strategies
+
+**Step 3:** Solve for mixing probabilities
+
+**Step 4:** Verify:
+
+- Probabilities are between 0 and 1
+- Strategies outside support give lower expected utility
+
+### Example: Battle of Sexes Mixed Equilibrium
+
+**Support:** {Opera, Football} for both players
+
+**Verification needed:**
+
+- $0 < p < 1$ ✓ (we got $p = 2/3$)
+- $0 < q < 1$ ✓ (we got $q = 1/3$)
+
+Both confirmed, so our solution is valid!
+
+---
+
+# Dominated Strategies and Mixing
+
+## Important Theorem
+
+::: {.callout-important}
+## Dominated Strategies Are Never in Support
+
+**A strictly dominated strategy is NEVER played with positive probability in any mixed strategy Nash equilibrium.**
+:::
+
+### Why This Matters
+
+**Implication:** Before finding mixed equilibria, **eliminate dominated strategies first!**
+
+**Process:**
+
+1. Use IESDS (Iterated Elimination of Strictly Dominated Strategies)
+2. Reduce the game
+3. Find mixed equilibria in the reduced game
+
+---
+
+## Example: Eliminating Before Mixing
+
+### Original Game
+
+```
+              Player 2
+              L      M      R
+Player 1    
+U           3      2      0
+M           4      3      1
+D           2      1      3
+```
+
+### Step 1: Check for dominance
+
+**Does M dominate U for Player 1?**
+
+| P2 Plays | U | M | Winner |
+|:---------|:-:|:-:|:------:|
+| L | 3 | 4 | M (4>3) ✓ |
+| M | 2 | 3 | M (3>2) ✓ |
+| R | 0 | 1 | M (1>0) ✓ |
+
+**YES! M strictly dominates U → Eliminate U**
+
+---
+
+## Example Continued
+
+### After Eliminating U
+
+```
+              Player 2
+              L      M      R
+Player 1    
+M           4      3      1
+D           2      1      3
+```
+
+**Now find mixed equilibrium in this reduced 2×3 game**
+
+**Note:** Player 2 might have dominated strategies too. Need to check columns as well!
+
+::: {.callout-tip}
+## Simplification Power
+Eliminating dominated strategies can dramatically simplify the search for mixed equilibria!
+:::
+
+---
+
+# Multiple Equilibria and Equilibrium Selection
+
+## Games with Multiple Equilibria
+
+### Common Patterns
+
+::: {.panel-tabset}
+
+### Coordination Games
+
+**Example: Battle of Sexes**
+
+- Two pure strategy equilibria
+- One mixed strategy equilibrium
+- **Total: 3 equilibria**
+
+**Challenge:** Which will players choose?
+
+### Matching Pennies Type
+
+**Example: Matching Pennies**
+
+- Zero pure strategy equilibria
+- One mixed strategy equilibrium
+- **Total: 1 equilibrium (mixed)**
+
+**Unique prediction!**
+
+### Multiple Pure + Mixed
+
+**Some games have:**
+
+- Multiple pure equilibria
+- Multiple mixed equilibria
+- **Very complex!**
+
+:::
+
+---
+
+## Equilibrium Selection Problem
+
+::: {.columns}
+::: {.column width="50%"}
+### The Challenge
+
+When multiple equilibria exist, which one will players play?
+
+**Game theory can't always tell us!**
+
+**Factors that might help:**
+
+- **Payoff dominance:** Choose equilibrium with higher payoffs
+- **Risk dominance:** Choose safer equilibrium
+- **Focal points:** Obvious or natural choices
+- **Communication:** Pre-play discussion
+- **Conventions:** Established norms
+:::
+
+::: {.column width="50%"}
+### Battle of Sexes Example
+
+**Three equilibria:**
+
+1. (Opera, Opera) → (2, 1)
+2. (Football, Football) → (1, 2)
+3. Mixed → (~0.67, ~0.67)
+
+**Which will occur?**
+
+- Depends on context
+- Maybe they alternate days?
+- Maybe communicate beforehand?
+- Cultural norms might help
+
+**Game theory predicts possibilities, not certainties!**
+:::
+:::
+
+---
+
+# Applications of Mixed Strategies
+
+## Real-World Applications
+
+::: {.panel-tabset}
+
+### Sports
+
+**Tennis Serves:**
+
+- Server mixes between left/right
+- Receiver mixes between guessing left/right
+- Professional players approximate Nash equilibrium!
+
+**Penalty Kicks:**
+
+- Kicker mixes between left/center/right
+- Goalie mixes between diving left/right
+- Empirical data shows near-optimal mixing
+
+**Baseball Pitching:**
+
+- Pitcher mixes fastball/curveball
+- Batter anticipates but can't predict perfectly
+
+### Security
+
+**Airport Security:**
+
+- Random bag checks
+- Unpredictable patrol routes
+- Makes attacks harder to plan
+
+**Police Patrols:**
+
+- Random timing and routes
+- Criminals can't predict presence
+
+**Cybersecurity:**
+
+- Random password requirements
+- Unpredictable security audits
+
+### Business
+
+**Pricing Strategies:**
+
+- Random sales and discounts
+- Keeps competitors guessing
+
+**Quality Inspections:**
+
+- Random product sampling
+- Prevents predictable cheating
+
+**Advertising:**
+
+- Mix of different media channels
+- Unpredictable campaign timing
+
+:::
+
+---
+
+## Empirical Evidence: Do People Actually Mix?
+
+::: {.columns}
+::: {.column width="50%"}
+### Laboratory Experiments
+
+**Finding:** People approximately follow mixed strategy predictions in simple games!
+
+**Evidence:**
+
+- Matching Pennies: Close to 50-50
+- Rock-Paper-Scissors: Close to equal probabilities
+- More complex games: Some deviations
+
+**Deviations from Theory:**
+
+- People avoid true randomness
+- Patterns emerge over time
+- Learning occurs with experience
+:::
+
+::: {.column width="50%"}
+### Professional Settings
+
+**Tennis Research (Walker & Wooders, 2001):**
+
+- Analyzed thousands of serves
+- Found serve direction approximately follows Nash equilibrium
+- Pros mix optimally!
+
+**Soccer Penalties (Palacios-Huerta, 2003):**
+
+- Professional players mix near optimally
+- Success rates balanced across directions
+
+**Key Insight:**
+
+High stakes + experience → behavior closer to Nash predictions
+:::
+:::
+
+---
+
+# Computing Mixed Strategy Equilibria: Summary
+
+## Step-by-Step Process
+
+### Complete Algorithm
+
+**1. Check for Pure Strategy Equilibria**
+
+- Use underline method
+- If pure equilibrium exists, done!
+
+**2. Eliminate Dominated Strategies**
+
+- Use IESDS to simplify
+- Reduces dimensionality of problem
+
+**3. Set Up Indifference Equations**
+
+- Make opponent indifferent between their strategies
+- One equation per player
+
+**4. Solve the System**
+
+- Algebra to find mixing probabilities
+- Usually straightforward for 2×2 games
+
+**5. Verify the Solution**
+
+- Check: $0 \leq p \leq 1$
+- Check: Strategies outside support yield lower payoffs
+- Check: No profitable deviations
+
+---
+
+## Common Mistakes to Avoid
+
+::: {.columns}
+::: {.column width="50%"}
+### Mathematical Errors
+
+**❌ Wrong:**
+
+Setting up indifference for wrong player
+
+**✓ Correct:**
+
+Your probabilities make **opponent** indifferent
+
+**❌ Wrong:**
+
+Forgetting to check if $0 \leq p \leq 1$
+
+**✓ Correct:**
+
+Always verify probabilities are valid
+
+**❌ Wrong:**
+
+Solving for probabilities that maximize own payoff
+
+**✓ Correct:**
+
+Solve to make opponent indifferent
+:::
+
+::: {.column width="50%"}
+### Conceptual Errors
+
+**❌ Wrong:**
+
+"I should mix to maximize my payoff"
+
+**✓ Correct:**
+
+"I should mix to make opponent indifferent, which prevents exploitation"
+
+**❌ Wrong:**
+
+"If EU(U) > EU(D), I should mix anyway"
+
+**✓ Correct:**
+
+"If EU(U) > EU(D), play U with probability 1"
+
+**❌ Wrong:**
+
+"Mixed strategies always give higher payoffs"
+
+**✓ Correct:**
+
+"Mixed equilibria often give **lower** payoffs than pure equilibria"
+:::
+:::
+
+---
+
+# Advanced Topic: 3×3 and Larger Games
+
+## Challenges with Larger Games
+
+::: {.columns}
+::: {.column width="50%"}
+### Complexity Increases
+
+**2×2 games:** 2 equations, 2 unknowns
+
+**3×3 games:** More complex!
+
+- Might not have full support
+- Might mix over only 2 strategies
+- Multiple mixed equilibria possible
+
+**General n×m games:**
+
+- Very difficult to solve by hand
+- Need computational methods
+- Support enumeration approach
+:::
+
+::: {.column width="50%"}
+### Solution Approaches
+
+**For 3×3 games:**
+
+1. Check all possible supports
+2. For each support, set up indifference
+3. Solve and verify
+
+**Computational Tools:**
+
+- Gambit software
+- MATLAB/Python algorithms
+- Linear programming methods
+
+**Practical Advice:**
+
+For games larger than 2×2, use software!
+:::
+:::
+
+---
+
+## Example: 3×3 Game Setup
+
+```
+              Player 2
+              L      M      R
+Player 1    
+U           3      0      5
+M           1      4      2
+D           0      3      1
+```
+
+**Possible supports to check:**
+
+1. Full support {U,M,D} × {L,M,R}
+2. Partial: {U,M} × {L,M}
+3. Partial: {U,M} × {L,R}
+4. Partial: {U,D} × {M,R}
+5. ... many more!
+
+**For each, solve indifference equations and verify.**
+
+::: {.callout-note}
+This is tedious by hand! In practice, use computational tools for games larger than 2×2.
+:::
+
+---
+
+# Mixed Strategies vs. Randomization in Nature
+
+## Is Randomization Really Happening?
+
+::: {.columns}
+::: {.column width="50%"}
+### Interpretation 1: Actual Randomization
+
+**Players literally flip coins or use random devices**
+
+**Examples:**
+
+- Tennis player doesn't decide until last moment
+- Security guard uses random number generator
+- Poker player uses second hand of watch
+
+**Pros:**
+
+- Guarantees unpredictability
+- Matches theory exactly
+
+**Cons:**
+
+- Requires commitment device
+- Not always practical
+:::
+
+::: {.column width="50%"}
+### Interpretation 2: Population Mixing
+
+**Different players in population play different pure strategies**
+
+**Example:**
+
+- In population, 60% play U, 40% play D
+- From opponent's view, facing a "random" draw
+- No individual randomizes
+
+**Pros:**
+
+- More realistic in some contexts
+- Explains aggregate behavior
+
+**Evolutionary Game Theory:**
+
+- Populations evolve to mixed equilibrium frequencies
+- No individual needs to randomize!
+:::
+:::
+
+---
+
+## Evolutionary Stability
+
+### Mixed Strategies in Evolution
+
+**Key Insight:**
+
+Mixed strategy equilibria can emerge from populations where individuals play pure strategies!
+
+**Example: Hawk-Dove Game**
+
+- Hawks: Always aggressive (pure strategy)
+- Doves: Always peaceful (pure strategy)
+- **Population equilibrium:** Some % Hawks, rest Doves
+- **Equivalent to mixed strategy equilibrium!**
+
+**Neither interpretation is "wrong":**
+
+- Individual randomization: Appropriate for sports, poker
+- Population mixing: Appropriate for biology, large populations
+
+---
+
+# Practice Problems
+
+## Problem 1: Simple Matching Game
+
+```
+              Player 2
+              A      B
+Player 1    
+A           (1,-1) (-1,1)
+B           (-1,1) (1,-1)
+```
+
+**Tasks:**
+
+1. Verify no pure strategy Nash equilibrium exists
+2. Find the mixed strategy Nash equilibrium
+3. Calculate expected payoffs at equilibrium
+
+::: {.callout-note}
+## Hint
+This is the same structure as Matching Pennies. Use the indifference principle!
+:::
+
+---
+
+## Problem 2: Modified Battle of Sexes
+
+```
+              Player 2
+              C      D
+Player 1    
+C           (3,2)  (0,0)
+D           (0,0)  (2,3)
+```
+
+**Tasks:**
+
+1. Find all pure strategy Nash equilibria
+2. Find the mixed strategy Nash equilibrium
+3. Compare expected payoffs between pure and mixed equilibria
+
+---
+
+## Problem 3: Asymmetric Payoffs
+
+```
+              Player 2
+              L      R
+Player 1    
+U           (2,1)  (0,0)
+D           (0,0)  (1,2)
+```
+
+**Tasks:**
+
+1. Find all Nash equilibria (pure and mixed)
+2. Calculate mixing probabilities for mixed equilibrium
+3. Determine expected payoffs
+
+::: {.callout-tip}
+## Approach
+Start by checking for pure equilibria with underline method, then set up indifference equations!
+:::
+
+---
+
+# Key Takeaways
+
+## Summary of Mixed Strategies
+
+::: {.columns}
+::: {.column width="50%"}
+### Core Concepts
+
+**1. Mixed Strategy:**
+
+Probability distribution over pure strategies
+
+**2. Expected Utility:**
+
+Weighted average of payoffs
+
+**3. Indifference Principle:**
+
+In equilibrium, player is indifferent between strategies in support
+
+**4. Nash's Theorem:**
+
+Every finite game has at least one Nash equilibrium (possibly mixed)
+
+**5. Dominated Strategies:**
+
+Never played in equilibrium, even mixed ones
+:::
+
+::: {.column width="50%"}
+### Practical Insights
+
+**When to Mix:**
+
+- When predictability hurts you
+- When no pure equilibrium exists
+- To prevent exploitation
+
+**How to Find Equilibria:**
+
+- Make opponent indifferent
+- Solve indifference equations
+- Verify solution
+
+**Applications:**
+
+- Sports (serves, penalty kicks)
+- Security (patrols, inspections)
+- Business (pricing, advertising)
+- Poker and gambling
+
+:::
+:::
+
+---
+
+## Comparison: Pure vs. Mixed Equilibria
+
+| Feature | Pure Strategy Equilibrium | Mixed Strategy Equilibrium |
+|:--------|:--------------------------|:---------------------------|
+| **Strategy** | Play one action always | Randomize between actions |
+| **Predictability** | Fully predictable | Unpredictable |
+| **When to Use** | When coordination benefits | When unpredictability benefits |
+| **Payoffs** | Usually higher | Often lower than pure |
+| **Indifference** | Not required | Required for mixing |
+| **Examples** | Prisoner's Dilemma | Matching Pennies |
+| **Real World** | Advertising at equilibrium | Tennis serves |
+
+---
+
+## The Big Picture
+
+```{mermaid}
+%%| fig-width: 12
+%%{init: {'theme':'base', 'themeVariables': {'background':'#ffffff','mainBkg':'#ffffff'}}}%%
+graph TD
+    A[Game Theory Problem] --> B{Pure Strategy<br/>Equilibrium Exists?}
+    B -->|Yes| C[Use Pure Strategy<br/>Nash Equilibrium]
+    B -->|No| D[Find Mixed Strategy<br/>Nash Equilibrium]
+    
+    D --> E[Make Opponent<br/>Indifferent]
+    E --> F[Solve for<br/>Probabilities]
+    F --> G[Verify Solution]
+    
+    C --> H[Predict Outcome]
+    G --> H
+    
+    style A fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
+    style B fill:#fff9c4,stroke:#f57f17,stroke-width:3px
+    style C fill:#c8e6c9,stroke:#388e3c,stroke-width:3px
+    style D fill:#ffccbc,stroke:#d84315,stroke-width:3px
+    style H fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px
+```
+
+---
+
+<div style="text-align:center; margin-top: 80px;">
+  <h1 style="color: #8e44ad;">Thank You!</h1>
+  <p style="font-size: 1.3em; margin-top: 20px;">
+    Questions?
+  </p>
+  <p style="margin-top: 30px; color: #666;">
+    MIN Sothearith<br>
+    Institute of Technology of Cambodia
+  </p>
+</div>
